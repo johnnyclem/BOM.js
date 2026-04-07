@@ -1557,6 +1557,742 @@
         .mt-2 { margin-top: 1rem; }
         .mt-3 { margin-top: 1.5rem; }
         .mt-4 { margin-top: 2rem; }
+
+        /* ===== Cart System Styles ===== */
+
+        /* Nav cart button */
+        .nav-cart-btn {
+            position: relative;
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .nav-cart-btn:hover {
+            border-color: var(--accent-primary);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .nav-cart-btn.has-items {
+            border-color: var(--accent-success);
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: var(--accent-danger);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .cart-badge.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* BOM Shop Section */
+        .bom-shop-intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .bom-build-configs {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .build-config-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.7rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .build-config-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+
+        .build-config-btn.active {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: var(--bg-primary);
+            font-weight: 600;
+        }
+
+        .bom-category-section {
+            margin-bottom: 2rem;
+        }
+
+        .bom-category-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px 12px 0 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+        }
+
+        .bom-category-header:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .bom-category-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bom-category-header h3 .cat-icon {
+            font-size: 1.3rem;
+        }
+
+        .bom-category-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .bom-category-meta .cat-subtotal {
+            color: var(--accent-success);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .bom-category-meta .cat-count {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .cat-toggle {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .bom-category-header.collapsed .cat-toggle {
+            transform: rotate(-90deg);
+        }
+
+        .bom-category-items {
+            border: 1px solid var(--border-color);
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .bom-category-items.collapsed {
+            max-height: 0 !important;
+            border-color: transparent;
+        }
+
+        /* BOM Item Card */
+        .bom-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.2s;
+            align-items: center;
+        }
+
+        .bom-item:last-child {
+            border-bottom: none;
+        }
+
+        .bom-item:hover {
+            background: rgba(0, 212, 255, 0.03);
+        }
+
+        .bom-item-info {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            min-width: 0;
+        }
+
+        .bom-item-details {
+            min-width: 0;
+        }
+
+        .bom-item-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .bom-item-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .bom-item-part {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-secondary);
+        }
+
+        .bom-item-vendor .vendor-badge {
+            font-size: 0.7rem;
+            padding: 0.15rem 0.4rem;
+        }
+
+        .bom-item-price {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .bom-item-qty-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .bom-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .add-to-cart-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        .add-to-cart-btn.in-cart {
+            background: rgba(0, 255, 136, 0.15);
+            border-color: var(--accent-success);
+            color: var(--accent-success);
+        }
+
+        .add-to-cart-btn.in-cart:hover {
+            background: rgba(255, 68, 102, 0.15);
+            border-color: var(--accent-danger);
+            color: var(--accent-danger);
+        }
+
+        .bom-item-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .bom-item-link:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Cart Summary Bar (sticky bottom) */
+        .cart-summary-bar {
+            position: fixed;
+            bottom: -100px;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background: rgba(22, 22, 31, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            transition: bottom 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cart-summary-bar.visible {
+            bottom: 0;
+        }
+
+        .cart-summary-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .cart-summary-info {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .cart-summary-count {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .cart-summary-count strong {
+            color: var(--accent-primary);
+        }
+
+        .cart-summary-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-success);
+        }
+
+        .cart-summary-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .view-cart-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .view-cart-btn:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .checkout-btn-bar {
+            background: var(--gradient-1);
+            border: none;
+            color: var(--bg-primary);
+            padding: 0.6rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .checkout-btn-bar:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Cart Drawer (slide-out panel) */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .cart-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -480px;
+            bottom: 0;
+            width: 460px;
+            max-width: 100vw;
+            background: var(--bg-secondary);
+            z-index: 2001;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-drawer-header h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cart-close-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .cart-close-btn:hover {
+            border-color: var(--accent-danger);
+            color: var(--accent-danger);
+        }
+
+        .cart-drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 1.5rem;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+        }
+
+        .cart-empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .cart-empty p {
+            font-size: 0.95rem;
+        }
+
+        /* Cart item in drawer */
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+            align-items: flex-start;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-vendor-price {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 8px;
+        }
+
+        .cart-item-unit-price {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            background: var(--bg-tertiary);
+            border: none;
+            color: var(--text-primary);
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+
+        .qty-value {
+            width: 40px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            background: var(--bg-card);
+            height: 32px;
+            line-height: 32px;
+            border-left: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+        }
+
+        .cart-item-total {
+            font-weight: 700;
+            color: var(--accent-success);
+            font-size: 0.95rem;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.8rem;
+            padding: 0;
+            transition: color 0.2s;
+        }
+
+        .cart-item-remove:hover {
+            color: var(--accent-danger);
+        }
+
+        /* Cart Drawer Footer */
+        .cart-drawer-footer {
+            border-top: 1px solid var(--border-color);
+            padding: 1.5rem;
+        }
+
+        .cart-totals {
+            margin-bottom: 1rem;
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .cart-total-row.grand-total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-success);
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 0.5rem;
+        }
+
+        .cart-total-row .label {
+            color: var(--text-secondary);
+        }
+
+        .cart-vendor-groups {
+            margin-bottom: 1rem;
+        }
+
+        .cart-vendor-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            font-size: 0.85rem;
+        }
+
+        .cart-vendor-group .vendor-badge {
+            font-size: 0.7rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--gradient-1);
+            border: none;
+            color: var(--bg-primary);
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .checkout-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .cart-affiliate-note {
+            text-align: center;
+            margin-top: 0.8rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .clear-cart-btn {
+            width: 100%;
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .clear-cart-btn:hover {
+            border-color: var(--accent-danger);
+            color: var(--accent-danger);
+        }
+
+        /* Add to cart animation */
+        @keyframes cartPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        .cart-badge.pop {
+            animation: cartPop 0.4s ease;
+        }
+
+        @keyframes addedFlash {
+            0% { background: rgba(0, 255, 136, 0); }
+            30% { background: rgba(0, 255, 136, 0.1); }
+            100% { background: rgba(0, 255, 136, 0); }
+        }
+
+        .bom-item.just-added {
+            animation: addedFlash 0.6s ease;
+        }
+
+        /* Cart mobile responsive */
+        @media (max-width: 768px) {
+            .cart-drawer {
+                width: 100vw;
+                right: -100vw;
+            }
+
+            .cart-summary-inner {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .cart-summary-info {
+                justify-content: center;
+            }
+
+            .cart-summary-actions {
+                justify-content: center;
+            }
+
+            .bom-item {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+
+            .bom-item-actions {
+                justify-content: flex-end;
+            }
+
+            .bom-build-configs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .bom-category-meta {
+                gap: 0.8rem;
+            }
+
+            .bom-category-meta .cat-count {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1569,11 +2305,15 @@
             </a>
             <ul class="nav-links">
                 <li><a href="#features">Features</a></li>
-                <li><a href="#specs">Specs</a></li>
+                <li><a href="#bom">Shop Parts</a></li>
                 <li><a href="#tutorial" class="nav-cta">Build Guide</a></li>
                 <li><a href="#downloads">Downloads</a></li>
                 <li><a href="https://github.com/kbsample/kbsample" target="_blank">GitHub</a></li>
             </ul>
+            <button class="nav-cart-btn" id="navCartBtn" onclick="toggleCart()" title="View cart">
+                <span>🛒</span>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
         </div>
     </nav>
 
@@ -1744,173 +2484,85 @@
         </div>
     </section>
 
-    <!-- Interactive BoM Section -->
+    <!-- Interactive BoM Shop Section -->
     <section class="section" id="bom">
         <div class="section-header">
-            <span class="section-label">Interactive Parts List</span>
+            <span class="section-label">Interactive Parts Shop</span>
             <h2 class="section-title">Build Your Own</h2>
-            <p class="section-subtitle">Click "Buy" links to purchase from Amazon (affiliate supported)</p>
+            <p class="section-subtitle">Add parts to your cart and checkout via Amazon with one click</p>
         </div>
 
-        <div class="bom-section">
-            <div class="bom-header">
-                <h3>Bill of Materials</h3>
-                <div class="bom-filters">
-                    <button class="bom-filter active" data-filter="all">All</button>
-                    <button class="bom-filter" data-filter="core">Core</button>
-                    <button class="bom-filter" data-filter="audio">Audio</button>
-                    <button class="bom-filter" data-filter="mech">Mechanical</button>
-                    <button class="bom-filter" data-filter="tools">Tools</button>
-                </div>
-            </div>
+        <p class="bom-shop-intro">
+            Browse the complete bill of materials below. Add individual parts to your cart, or use a quick-start config to load a recommended build. Amazon items support affiliate checkout.
+        </p>
 
-            <div class="bom-table-wrapper">
-                <table class="bom-table" id="bomTable">
-                    <thead>
-                        <tr>
-                            <th>Qty</th>
-                            <th>Description</th>
-                            <th>Part Number</th>
-                            <th>Vendor</th>
-                            <th>Est. Price</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Core Platform -->
-                        <tr data-category="core">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">Bela Mini</td>
-                            <td class="bom-part">BELA-MINI</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-bela">Bela</span></td>
-                            <td class="bom-price">$89.00</td>
-                            <td><a href="https://shop.bela.io/collections/bela-mini/products/bela-mini" class="bom-link" target="_blank">Buy</a></td>
-                        </tr>
-                        <tr data-category="core">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">Bela Gem I/O Board</td>
-                            <td class="bom-part">BELA-GEM</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-bela">Bela</span></td>
-                            <td class="bom-price">$79.00</td>
-                            <td><a href="https://shop.bela.io/collections/bela-gem/products/bela-gem" class="bom-link" target="_blank">Buy</a></td>
-                        </tr>
-                        <tr data-category="core">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">BeagleBone Black</td>
-                            <td class="bom-part">AM3358</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-amazon">Amazon</span></td>
-                            <td class="bom-price">$59.99</td>
-                            <td><a href="https://www.amazon.com/dp/B00KVEIYTM?tag=kbsample-20" class="bom-link affiliate" target="_blank">Buy</a></td>
-                        </tr>
-                        <tr data-category="core">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">16GB microSD Card</td>
-                            <td class="bom-part">SF16GB</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-amazon">Amazon</span></td>
-                            <td class="bom-price">$8.99</td>
-                            <td><a href="https://www.amazon.com/dp/B00K5SG516?tag=kbsample-20" class="bom-link affiliate" target="_blank">Buy</a></td>
-                        </tr>
-                        <tr data-category="core">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">12V 3A Power Supply</td>
-                            <td class="bom-part">MW3-NA</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-amazon">Amazon</span></td>
-                            <td class="bom-price">$12.99</td>
-                            <td><a href="https://www.amazon.com/dp/B07T79NS1Z?tag=kbsample-20" class="bom-link affiliate" target="_blank">Buy</a></td>
-                        </tr>
-                        <!-- Audio Components -->
-                        <tr data-category="audio">
-                            <td class="bom-qty">3</td>
-                            <td class="bom-desc">OPA2134 Dual Op-Amp</td>
-                            <td class="bom-part">OPA2134PA</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-digikey">Digikey</span></td>
-                            <td class="bom-price">$13.47</td>
-                            <td><a href="https://www.digikey.com/en/products/detail/texas-instruments/OPA2134PA/251996" class="bom-link" target="_blank">Buy</a></td>
-                        </tr>
-                        <tr data-category="audio">
-                            <td class="bom-qty">6</td>
-                            <td class="bom-desc">3.5mm Stereo Jack</td>
-                            <td class="bom-part">SJ1-3555AST</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-digikey">Digikey</span></td>
-                            <td class="bom-price">$4.86</td>
-                            <td><a href="https://www.digikey.com/en/products/detail/cui-devices/SJ1-3555AST/491798" class="bom-link" target="_blank">Buy</a></td>
-                        </tr>
-                        <!-- MIDI Components -->
-                        <tr data-category="audio">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">6N138 Optocoupler</td>
-                            <td class="bom-part">6N138</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-digikey">Digikey</span></td>
-                            <td class="bom-price">$0.62</td>
-                            <td><a href="https://www.digikey.com/en/products/detail/onsemi/6N138/659298" class="bom-link" target="_blank">Buy</a></td>
-                        </tr>
-                        <tr data-category="audio">
-                            <td class="bom-qty">3</td>
-                            <td class="bom-desc">5-Pin DIN Connector</td>
-                            <td class="bom-part">MDJ-5P-AB</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-digikey">Digikey</span></td>
-                            <td class="bom-price">$3.84</td>
-                            <td><a href="https://www.digikey.com/en/products/detail/cui-devices/MDJ-5P-AB/491810" class="bom-link" target="_blank">Buy</a></td>
-                        </tr>
-                        <!-- Display -->
-                        <tr data-category="core">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">128×64 OLED Display</td>
-                            <td class="bom-part">SSD1306</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-amazon">Amazon</span></td>
-                            <td class="bom-price">$6.99</td>
-                            <td><a href="https://www.amazon.com/dp/B06XW9D3CM?tag=kbsample-20" class="bom-link affiliate" target="_blank">Buy</a></td>
-                        </tr>
-                        <!-- Mechanical -->
-                        <tr data-category="mech">
-                            <td class="bom-qty">61</td>
-                            <td class="bom-desc">Cherry MX Brown Switches</td>
-                            <td class="bom-part">MX1A-1NNN</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-amazon">Amazon</span></td>
-                            <td class="bom-price">$33.55</td>
-                            <td><a href="https://www.amazon.com/dp/B06VWKW6P3?tag=kbsample-20" class="bom-link affiliate" target="_blank">Buy</a></td>
-                        </tr>
-                        <tr data-category="mech">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">Mechanical Keyboard Kit (60%)</td>
-                            <td class="bom-part">Anne Pro 2</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-amazon">Amazon</span></td>
-                            <td class="bom-price">$69.99</td>
-                            <td><a href="https://www.amazon.com/dp/B077XHSKVC?tag=kbsample-20" class="bom-link affiliate" target="_blank">Buy</a></td>
-                        </tr>
-                        <!-- Tools -->
-                        <tr data-category="tools">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">Soldering Iron Kit</td>
-                            <td class="bom-part">SI-1310</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-amazon">Amazon</span></td>
-                            <td class="bom-price">$26.99</td>
-                            <td><a href="https://www.amazon.com/dp/B07R5XK6MY?tag=kbsample-20" class="bom-link affiliate" target="_blank">Buy</a></td>
-                        </tr>
-                        <tr data-category="tools">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">Digital Multimeter</td>
-                            <td class="bom-part">DM-01</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-amazon">Amazon</span></td>
-                            <td class="bom-price">$24.99</td>
-                            <td><a href="https://www.amazon.com/dp/B07H2RXR2W?tag=kbsample-20" class="bom-link affiliate" target="_blank">Buy</a></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+        <div class="bom-build-configs">
+            <button class="build-config-btn" onclick="loadConfig('core')">Core Build (Pre-built KB) &mdash; $708</button>
+            <button class="build-config-btn" onclick="loadConfig('custom')">Custom Keyboard Build &mdash; $739</button>
+            <button class="build-config-btn" onclick="loadConfig('full')">Full Build + Options &mdash; $751</button>
+            <button class="build-config-btn" onclick="loadConfig('clear')">Clear Cart</button>
+        </div>
 
-            <div class="bom-summary">
-                <div class="bom-summary-item">
-                    <div class="bom-summary-label">Estimated Total</div>
-                    <div class="bom-summary-value" id="bomTotal">$708.21</div>
-                </div>
-                <div class="bom-summary-item">
-                    <div class="bom-summary-label">Items</div>
-                    <div class="bom-summary-value" id="bomCount">14</div>
-                </div>
+        <div id="bomShop"></div>
+
+        <div class="bom-summary">
+            <div class="bom-summary-item">
+                <div class="bom-summary-label">Full BOM Total</div>
+                <div class="bom-summary-value" id="bomTotal">$751.09</div>
+            </div>
+            <div class="bom-summary-item">
+                <div class="bom-summary-label">Components</div>
+                <div class="bom-summary-value" id="bomCount">0</div>
             </div>
         </div>
     </section>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h2>🛒 Your Cart</h2>
+            <button class="cart-close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-drawer-body" id="cartDrawerBody">
+            <div class="cart-empty">
+                <div class="cart-empty-icon">🛒</div>
+                <p>Your cart is empty.<br>Browse the BOM and add parts to get started.</p>
+            </div>
+        </div>
+        <div class="cart-drawer-footer" id="cartDrawerFooter" style="display:none;">
+            <div class="cart-vendor-groups" id="cartVendorGroups"></div>
+            <div class="cart-totals">
+                <div class="cart-total-row">
+                    <span class="label">Subtotal</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="cart-total-row grand-total">
+                    <span>Total</span>
+                    <span id="cartGrandTotal">$0.00</span>
+                </div>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" onclick="checkout()">
+                Checkout Amazon Items →
+            </button>
+            <p class="cart-affiliate-note">Amazon purchases support this project via affiliate links. Non-Amazon items link to their vendor sites.</p>
+            <button class="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
+        </div>
+    </div>
+
+    <!-- Sticky Cart Summary Bar -->
+    <div class="cart-summary-bar" id="cartSummaryBar">
+        <div class="cart-summary-inner">
+            <div class="cart-summary-info">
+                <span class="cart-summary-count"><strong id="barItemCount">0</strong> items in cart</span>
+                <span class="cart-summary-total" id="barTotal">$0.00</span>
+            </div>
+            <div class="cart-summary-actions">
+                <button class="view-cart-btn" onclick="toggleCart()">View Cart</button>
+                <button class="checkout-btn-bar" onclick="checkout()">Checkout →</button>
+            </div>
+        </div>
+    </div>
 
     <!-- DIY Tutorial Section -->
     <section class="tutorial-section" id="tutorial">
