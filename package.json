@@ -4,6 +4,7 @@
   "private": true,
   "description": "KBsample - DIY Mechanical Keyboard Sampler/Groovebox",
   "scripts": {
+    "dev": "npx serve public -l 3000",
     "deploy": "vercel --prod"
   }
 }
