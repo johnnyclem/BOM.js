@@ -21,6 +21,7 @@
             </a>
             <ul class="nav-links">
                 <li><a href="#features">Features</a></li>
+                <li><a href="#hardware3d">3D View</a></li>
                 <li><a href="#bom">Shop Parts</a></li>
                 <li><a href="#tutorial" class="nav-cta">Build Guide</a></li>
                 <li><a href="#downloads">Downloads</a></li>
@@ -146,6 +147,81 @@
                 <div class="feature-icon">💾</div>
                 <h3 class="feature-title">Project & Scene Memory</h3>
                 <p class="feature-desc">Save 10 projects with 10 scenes each. Load configurations instantly with number keys.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Hardware Exploded View Section -->
+    <section class="section hardware-3d-section" id="hardware3d">
+        <div class="section-header">
+            <span class="section-label">Interactive Hardware View</span>
+            <h2 class="section-title">Explore the Build</h2>
+            <p class="section-subtitle">Click, drag, and explore every component in 3D. Based on actual OpenSCAD design files.</p>
+        </div>
+
+        <div class="hardware-3d-wrapper">
+            <div class="hardware-3d-toolbar">
+                <div class="hw3d-toolbar-left">
+                    <button class="hw3d-btn hw3d-btn-active" id="hw3dExplodeBtn" onclick="hardware3DToggleExplode()">
+                        <span class="hw3d-btn-icon">&#x2725;</span> Exploded View
+                    </button>
+                    <button class="hw3d-btn" id="hw3dAssembleBtn" onclick="hardware3DAssemble()">
+                        <span class="hw3d-btn-icon">&#x25A3;</span> Assembled
+                    </button>
+                    <button class="hw3d-btn" id="hw3dAutoRotateBtn" onclick="hardware3DToggleAutoRotate()">
+                        <span class="hw3d-btn-icon">&#x21BB;</span> Auto-Rotate
+                    </button>
+                    <button class="hw3d-btn" id="hw3dResetBtn" onclick="hardware3DResetCamera()">
+                        <span class="hw3d-btn-icon">&#x2316;</span> Reset View
+                    </button>
+                </div>
+                <div class="hw3d-toolbar-right">
+                    <label class="hw3d-slider-label">
+                        <span>Explosion</span>
+                        <input type="range" id="hw3dExplosionSlider" class="hw3d-slider" min="0" max="100" value="70">
+                    </label>
+                </div>
+            </div>
+
+            <div class="hardware-3d-container" id="hardware3dContainer">
+                <div class="hw3d-loading" id="hw3dLoading">
+                    <div class="hw3d-loading-spinner"></div>
+                    <span>Loading 3D View...</span>
+                </div>
+                <canvas id="hardware3dCanvas"></canvas>
+            </div>
+
+            <div class="hw3d-info-panel" id="hw3dInfoPanel">
+                <button class="hw3d-info-close" onclick="hardware3DCloseInfo()">&times;</button>
+                <div class="hw3d-info-icon" id="hw3dInfoIcon">&#x2699;</div>
+                <h3 class="hw3d-info-title" id="hw3dInfoTitle">Select a Component</h3>
+                <p class="hw3d-info-desc" id="hw3dInfoDesc">Click on any part in the 3D view to see its specifications and details.</p>
+                <div class="hw3d-info-specs" id="hw3dInfoSpecs"></div>
+            </div>
+
+            <div class="hw3d-legend">
+                <div class="hw3d-legend-item"><span class="hw3d-legend-swatch" style="background: #2a2a3a;"></span> Enclosure</div>
+                <div class="hw3d-legend-item"><span class="hw3d-legend-swatch" style="background: #1a5c1a;"></span> PCBs</div>
+                <div class="hw3d-legend-item"><span class="hw3d-legend-swatch" style="background: #c0c0c0;"></span> Connectors</div>
+                <div class="hw3d-legend-item"><span class="hw3d-legend-swatch" style="background: #b08030;"></span> Hardware</div>
+            </div>
+        </div>
+
+        <div class="hw3d-feature-callouts">
+            <div class="hw3d-callout">
+                <div class="hw3d-callout-icon">&#x1F4D0;</div>
+                <h4>From OpenSCAD</h4>
+                <p>Every dimension matches the actual parametric CAD designs</p>
+            </div>
+            <div class="hw3d-callout">
+                <div class="hw3d-callout-icon">&#x1F5B1;</div>
+                <h4>Interactive</h4>
+                <p>Orbit, zoom, and click components to explore specs</p>
+            </div>
+            <div class="hw3d-callout">
+                <div class="hw3d-callout-icon">&#x1F4A5;</div>
+                <h4>Exploded View</h4>
+                <p>See how every part fits together with the explosion slider</p>
             </div>
         </div>
     </section>
@@ -1873,5 +1949,8 @@ struct Project {
     </footer>
 
     <script src="js/main.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="js/hardware-3d.js"></script>
 </body>
 </html>

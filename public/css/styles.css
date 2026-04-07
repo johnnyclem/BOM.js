@@ -1545,3 +1545,377 @@ code, pre, .mono {
 .mt-2 { margin-top: 1rem; }
 .mt-3 { margin-top: 1.5rem; }
 .mt-4 { margin-top: 2rem; }
+
+/* ===== 3D Hardware Exploded View ===== */
+.hardware-3d-section {
+    background: var(--bg-primary);
+    padding-bottom: 4rem;
+}
+
+.hardware-3d-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+}
+
+/* Toolbar */
+.hardware-3d-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.hw3d-toolbar-left {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.hw3d-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.hw3d-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.5rem 1rem;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.hw3d-btn:hover {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border-color: var(--accent-primary);
+}
+
+.hw3d-btn-active {
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.hw3d-btn-icon {
+    font-size: 1rem;
+}
+
+.hw3d-slider-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.hw3d-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 140px;
+    height: 6px;
+    background: var(--bg-secondary);
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+}
+
+.hw3d-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--accent-primary);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+    transition: box-shadow 0.2s;
+}
+
+.hw3d-slider::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+}
+
+.hw3d-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: var(--accent-primary);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+}
+
+/* 3D Canvas Container */
+.hardware-3d-container {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    background: radial-gradient(ellipse at center, #0f0f1a 0%, #0a0a0f 70%);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: grab;
+}
+
+.hardware-3d-container:active {
+    cursor: grabbing;
+}
+
+#hardware3dCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Loading State */
+.hw3d-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    z-index: 10;
+    transition: opacity 0.5s ease;
+}
+
+.hw3d-loading.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hw3d-loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--accent-primary);
+    border-radius: 50%;
+    animation: hw3d-spin 0.8s linear infinite;
+}
+
+@keyframes hw3d-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Info Panel */
+.hw3d-info-panel {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 300px;
+    max-height: calc(100% - 2rem);
+    background: rgba(22, 22, 31, 0.95);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    overflow-y: auto;
+    transform: translateX(120%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 5;
+}
+
+.hw3d-info-panel.visible {
+    transform: translateX(0);
+}
+
+.hw3d-info-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 0.25rem;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.hw3d-info-close:hover {
+    color: var(--text-primary);
+}
+
+.hw3d-info-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.hw3d-info-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    margin-bottom: 0.5rem;
+}
+
+.hw3d-info-desc {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.hw3d-info-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.hw3d-spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(42, 42, 58, 0.5);
+    font-size: 0.8rem;
+}
+
+.hw3d-spec-label {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.hw3d-spec-value {
+    color: var(--text-primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+}
+
+/* Legend */
+.hw3d-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.hw3d-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.hw3d-legend-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Feature Callouts */
+.hw3d-feature-callouts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1400px;
+    margin: 3rem auto 0;
+    padding: 0 2rem;
+}
+
+.hw3d-callout {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+.hw3d-callout:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-4px);
+}
+
+.hw3d-callout-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.hw3d-callout h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: var(--text-primary);
+}
+
+.hw3d-callout p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hardware-3d-container {
+        height: 400px;
+    }
+
+    .hardware-3d-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hw3d-toolbar-left {
+        justify-content: center;
+    }
+
+    .hw3d-toolbar-right {
+        justify-content: center;
+    }
+
+    .hw3d-info-panel {
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: 50vh;
+        border-radius: 16px 16px 0 0;
+        transform: translateY(120%);
+    }
+
+    .hw3d-info-panel.visible {
+        transform: translateY(0);
+    }
+
+    .hw3d-feature-callouts {
+        grid-template-columns: 1fr;
+    }
+
+    .hw3d-legend {
+        gap: 1rem;
+    }
+
+    .hw3d-btn {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.8rem;
+    }
+}
