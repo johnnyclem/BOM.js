@@ -8,6 +8,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/cpp.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -21,6 +22,7 @@
             </a>
             <ul class="nav-links">
                 <li><a href="#features">Features</a></li>
+                <li><a href="#hardware3d">3D View</a></li>
                 <li><a href="#bom">Shop Parts</a></li>
                 <li><a href="#tutorial" class="nav-cta">Build Guide</a></li>
                 <li><a href="#downloads">Downloads</a></li>
@@ -146,6 +148,34 @@
                 <div class="feature-icon">💾</div>
                 <h3 class="feature-title">Project & Scene Memory</h3>
                 <p class="feature-desc">Save 10 projects with 10 scenes each. Load configurations instantly with number keys.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Hardware Explorer Section -->
+    <section class="hardware-3d-section" id="hardware3d">
+        <div class="hardware-3d-header">
+            <span class="section-label">Interactive Hardware</span>
+            <h2 class="section-title">3D Exploded View</h2>
+            <p class="section-subtitle">Explore every component of the KBsample hardware. Click parts for details, drag to rotate, scroll to zoom.</p>
+        </div>
+        <div class="hardware-3d-viewer" id="hw3dViewer">
+            <div class="hardware-3d-hint">Drag to rotate | Scroll to zoom | Click a part for info</div>
+            <div class="hardware-3d-legend" id="hw3dLegend"></div>
+            <div class="hardware-3d-info" id="hw3dInfo">
+                <h4 id="hw3dInfoTitle">Component</h4>
+                <div class="info-dims" id="hw3dInfoDims"></div>
+                <p id="hw3dInfoDesc"></p>
+                <span class="info-material" id="hw3dInfoMat"></span>
+            </div>
+            <div class="hardware-3d-controls">
+                <button class="hw3d-btn active" id="hw3dExplodeBtn">Explode View</button>
+                <button class="hw3d-btn" id="hw3dAutoBtn">Auto-Rotate</button>
+                <button class="hw3d-btn" id="hw3dResetBtn">Reset View</button>
+                <div class="hw3d-slider-group">
+                    <label>Spread</label>
+                    <input type="range" class="hw3d-slider" id="hw3dSpread" min="0" max="100" value="60">
+                </div>
             </div>
         </div>
     </section>
@@ -1873,5 +1903,6 @@ struct Project {
     </footer>
 
     <script src="js/main.js"></script>
+    <script src="js/hardware3d.js"></script>
 </body>
 </html>
