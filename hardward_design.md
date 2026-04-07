@@ -1453,11 +1453,3 @@ Output Impedance:  < 100Ω
    ├── Apply cable management
    └── Secure all panels
 ```
-
-This completes the hardware design documentation. The design prioritizes:
-
-1. **Simplicity** - Minimal custom circuitry
-2. **Reliability** - Proper filtering and protection
-3. **Flexibility** - Expansion headers for future additions
-4. **Audio Quality** - Proper buffer stages for clean output
-5. **Ease of Build** - Standard connectors and modules
