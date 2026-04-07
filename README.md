@@ -1,3 +1,4 @@
+```
 sampler_groovebox/
 ├── include/
 │   ├── AudioEngine.h
@@ -22,3 +23,4 @@ sampler_groovebox/
 │   ├── UIManager.cpp
 │   └── main.cpp
 └── Makefile
+```
