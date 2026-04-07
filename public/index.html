@@ -21,11 +21,15 @@
             </a>
             <ul class="nav-links">
                 <li><a href="#features">Features</a></li>
-                <li><a href="#specs">Specs</a></li>
+                <li><a href="#bom">Shop Parts</a></li>
                 <li><a href="#tutorial" class="nav-cta">Build Guide</a></li>
                 <li><a href="#downloads">Downloads</a></li>
                 <li><a href="https://github.com/kbsample/kbsample" target="_blank">GitHub</a></li>
             </ul>
+            <button class="nav-cart-btn" id="navCartBtn" onclick="toggleCart()" title="View cart">
+                <span>🛒</span>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
         </div>
     </nav>
 
@@ -196,173 +200,85 @@
         </div>
     </section>
 
-    <!-- Interactive BoM Section -->
+    <!-- Interactive BoM Shop Section -->
     <section class="section" id="bom">
         <div class="section-header">
-            <span class="section-label">Interactive Parts List</span>
+            <span class="section-label">Interactive Parts Shop</span>
             <h2 class="section-title">Build Your Own</h2>
-            <p class="section-subtitle">Click "Buy" links to purchase from Amazon (affiliate supported)</p>
+            <p class="section-subtitle">Add parts to your cart and checkout via Amazon with one click</p>
         </div>
 
-        <div class="bom-section">
-            <div class="bom-header">
-                <h3>Bill of Materials</h3>
-                <div class="bom-filters">
-                    <button class="bom-filter active" data-filter="all">All</button>
-                    <button class="bom-filter" data-filter="core">Core</button>
-                    <button class="bom-filter" data-filter="audio">Audio</button>
-                    <button class="bom-filter" data-filter="mech">Mechanical</button>
-                    <button class="bom-filter" data-filter="tools">Tools</button>
-                </div>
-            </div>
+        <p class="bom-shop-intro">
+            Browse the complete bill of materials below. Add individual parts to your cart, or use a quick-start config to load a recommended build. Amazon items support affiliate checkout.
+        </p>
 
-            <div class="bom-table-wrapper">
-                <table class="bom-table" id="bomTable">
-                    <thead>
-                        <tr>
-                            <th>Qty</th>
-                            <th>Description</th>
-                            <th>Part Number</th>
-                            <th>Vendor</th>
-                            <th>Est. Price</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Core Platform -->
-                        <tr data-category="core">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">Bela Mini</td>
-                            <td class="bom-part">BELA-MINI</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-bela">Bela</span></td>
-                            <td class="bom-price">$89.00</td>
-                            <td><a href="https://shop.bela.io/collections/bela-mini/products/bela-mini" class="bom-link" target="_blank">Buy</a></td>
-                        </tr>
-                        <tr data-category="core">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">Bela Gem I/O Board</td>
-                            <td class="bom-part">BELA-GEM</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-bela">Bela</span></td>
-                            <td class="bom-price">$79.00</td>
-                            <td><a href="https://shop.bela.io/collections/bela-gem/products/bela-gem" class="bom-link" target="_blank">Buy</a></td>
-                        </tr>
-                        <tr data-category="core">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">BeagleBone Black</td>
-                            <td class="bom-part">AM3358</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-amazon">Amazon</span></td>
-                            <td class="bom-price">$59.99</td>
-                            <td><a href="https://www.amazon.com/dp/B00KVEIYTM?tag=kbsample-20" class="bom-link affiliate" target="_blank">Buy</a></td>
-                        </tr>
-                        <tr data-category="core">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">16GB microSD Card</td>
-                            <td class="bom-part">SF16GB</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-amazon">Amazon</span></td>
-                            <td class="bom-price">$8.99</td>
-                            <td><a href="https://www.amazon.com/dp/B00K5SG516?tag=kbsample-20" class="bom-link affiliate" target="_blank">Buy</a></td>
-                        </tr>
-                        <tr data-category="core">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">12V 3A Power Supply</td>
-                            <td class="bom-part">MW3-NA</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-amazon">Amazon</span></td>
-                            <td class="bom-price">$12.99</td>
-                            <td><a href="https://www.amazon.com/dp/B07T79NS1Z?tag=kbsample-20" class="bom-link affiliate" target="_blank">Buy</a></td>
-                        </tr>
-                        <!-- Audio Components -->
-                        <tr data-category="audio">
-                            <td class="bom-qty">3</td>
-                            <td class="bom-desc">OPA2134 Dual Op-Amp</td>
-                            <td class="bom-part">OPA2134PA</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-digikey">Digikey</span></td>
-                            <td class="bom-price">$13.47</td>
-                            <td><a href="https://www.digikey.com/en/products/detail/texas-instruments/OPA2134PA/251996" class="bom-link" target="_blank">Buy</a></td>
-                        </tr>
-                        <tr data-category="audio">
-                            <td class="bom-qty">6</td>
-                            <td class="bom-desc">3.5mm Stereo Jack</td>
-                            <td class="bom-part">SJ1-3555AST</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-digikey">Digikey</span></td>
-                            <td class="bom-price">$4.86</td>
-                            <td><a href="https://www.digikey.com/en/products/detail/cui-devices/SJ1-3555AST/491798" class="bom-link" target="_blank">Buy</a></td>
-                        </tr>
-                        <!-- MIDI Components -->
-                        <tr data-category="audio">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">6N138 Optocoupler</td>
-                            <td class="bom-part">6N138</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-digikey">Digikey</span></td>
-                            <td class="bom-price">$0.62</td>
-                            <td><a href="https://www.digikey.com/en/products/detail/onsemi/6N138/659298" class="bom-link" target="_blank">Buy</a></td>
-                        </tr>
-                        <tr data-category="audio">
-                            <td class="bom-qty">3</td>
-                            <td class="bom-desc">5-Pin DIN Connector</td>
-                            <td class="bom-part">MDJ-5P-AB</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-digikey">Digikey</span></td>
-                            <td class="bom-price">$3.84</td>
-                            <td><a href="https://www.digikey.com/en/products/detail/cui-devices/MDJ-5P-AB/491810" class="bom-link" target="_blank">Buy</a></td>
-                        </tr>
-                        <!-- Display -->
-                        <tr data-category="core">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">128×64 OLED Display</td>
-                            <td class="bom-part">SSD1306</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-amazon">Amazon</span></td>
-                            <td class="bom-price">$6.99</td>
-                            <td><a href="https://www.amazon.com/dp/B06XW9D3CM?tag=kbsample-20" class="bom-link affiliate" target="_blank">Buy</a></td>
-                        </tr>
-                        <!-- Mechanical -->
-                        <tr data-category="mech">
-                            <td class="bom-qty">61</td>
-                            <td class="bom-desc">Cherry MX Brown Switches</td>
-                            <td class="bom-part">MX1A-1NNN</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-amazon">Amazon</span></td>
-                            <td class="bom-price">$33.55</td>
-                            <td><a href="https://www.amazon.com/dp/B06VWKW6P3?tag=kbsample-20" class="bom-link affiliate" target="_blank">Buy</a></td>
-                        </tr>
-                        <tr data-category="mech">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">Mechanical Keyboard Kit (60%)</td>
-                            <td class="bom-part">Anne Pro 2</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-amazon">Amazon</span></td>
-                            <td class="bom-price">$69.99</td>
-                            <td><a href="https://www.amazon.com/dp/B077XHSKVC?tag=kbsample-20" class="bom-link affiliate" target="_blank">Buy</a></td>
-                        </tr>
-                        <!-- Tools -->
-                        <tr data-category="tools">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">Soldering Iron Kit</td>
-                            <td class="bom-part">SI-1310</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-amazon">Amazon</span></td>
-                            <td class="bom-price">$26.99</td>
-                            <td><a href="https://www.amazon.com/dp/B07R5XK6MY?tag=kbsample-20" class="bom-link affiliate" target="_blank">Buy</a></td>
-                        </tr>
-                        <tr data-category="tools">
-                            <td class="bom-qty">1</td>
-                            <td class="bom-desc">Digital Multimeter</td>
-                            <td class="bom-part">DM-01</td>
-                            <td class="bom-vendor"><span class="vendor-badge vendor-amazon">Amazon</span></td>
-                            <td class="bom-price">$24.99</td>
-                            <td><a href="https://www.amazon.com/dp/B07H2RXR2W?tag=kbsample-20" class="bom-link affiliate" target="_blank">Buy</a></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+        <div class="bom-build-configs">
+            <button class="build-config-btn" onclick="loadConfig('core')">Core Build (Pre-built KB) &mdash; $708</button>
+            <button class="build-config-btn" onclick="loadConfig('custom')">Custom Keyboard Build &mdash; $739</button>
+            <button class="build-config-btn" onclick="loadConfig('full')">Full Build + Options &mdash; $751</button>
+            <button class="build-config-btn" onclick="loadConfig('clear')">Clear Cart</button>
+        </div>
 
-            <div class="bom-summary">
-                <div class="bom-summary-item">
-                    <div class="bom-summary-label">Estimated Total</div>
-                    <div class="bom-summary-value" id="bomTotal">$708.21</div>
-                </div>
-                <div class="bom-summary-item">
-                    <div class="bom-summary-label">Items</div>
-                    <div class="bom-summary-value" id="bomCount">14</div>
-                </div>
+        <div id="bomShop"></div>
+
+        <div class="bom-summary">
+            <div class="bom-summary-item">
+                <div class="bom-summary-label">Full BOM Total</div>
+                <div class="bom-summary-value" id="bomTotal">$751.09</div>
+            </div>
+            <div class="bom-summary-item">
+                <div class="bom-summary-label">Components</div>
+                <div class="bom-summary-value" id="bomCount">0</div>
             </div>
         </div>
     </section>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h2>🛒 Your Cart</h2>
+            <button class="cart-close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-drawer-body" id="cartDrawerBody">
+            <div class="cart-empty">
+                <div class="cart-empty-icon">🛒</div>
+                <p>Your cart is empty.<br>Browse the BOM and add parts to get started.</p>
+            </div>
+        </div>
+        <div class="cart-drawer-footer" id="cartDrawerFooter" style="display:none;">
+            <div class="cart-vendor-groups" id="cartVendorGroups"></div>
+            <div class="cart-totals">
+                <div class="cart-total-row">
+                    <span class="label">Subtotal</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="cart-total-row grand-total">
+                    <span>Total</span>
+                    <span id="cartGrandTotal">$0.00</span>
+                </div>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" onclick="checkout()">
+                Checkout Amazon Items →
+            </button>
+            <p class="cart-affiliate-note">Amazon purchases support this project via affiliate links. Non-Amazon items link to their vendor sites.</p>
+            <button class="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
+        </div>
+    </div>
+
+    <!-- Sticky Cart Summary Bar -->
+    <div class="cart-summary-bar" id="cartSummaryBar">
+        <div class="cart-summary-inner">
+            <div class="cart-summary-info">
+                <span class="cart-summary-count"><strong id="barItemCount">0</strong> items in cart</span>
+                <span class="cart-summary-total" id="barTotal">$0.00</span>
+            </div>
+            <div class="cart-summary-actions">
+                <button class="view-cart-btn" onclick="toggleCart()">View Cart</button>
+                <button class="checkout-btn-bar" onclick="checkout()">Checkout →</button>
+            </div>
+        </div>
+    </div>
 
     <!-- DIY Tutorial Section -->
     <section class="tutorial-section" id="tutorial">
