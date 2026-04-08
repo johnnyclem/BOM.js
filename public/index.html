@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KBsample - DIY Mechanical Keyboard Sampler/Groovebox</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/cpp.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <div class="nav-logo-icon">⌨</div>
+                <span>KBsample</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#hardware3d">3D View</a></li>
+                <li><a href="#bom">Shop Parts</a></li>
+                <li><a href="#tutorial" class="nav-cta">Build Guide</a></li>
+                <li><a href="#downloads">Downloads</a></li>
+                <li><a href="https://github.com/kbsample/kbsample" target="_blank">GitHub</a></li>
+            </ul>
+            <button class="nav-cart-btn" id="navCartBtn" onclick="toggleCart()" title="View cart">
+                <span>🛒</span>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Turn Your Keyboard Into a Sampler Groovebox</h1>
+                <p>A DIY hardware sampler and sequencer built on a mechanical keyboard and the Bela platform. 26 sample slots, 6 tracks, MIDI, sync, and a complete software stack.</p>
+                <div class="hero-buttons">
+                    <a href="#tutorial" class="btn btn-primary">
+                        <span>🔨</span> Start Building
+                    </a>
+                    <a href="#tutorial" class="btn btn-secondary">
+                        <span>📖</span> View Tutorial
+                    </a>
+                    <a href="https://github.com/kbsample/kbsample" class="btn btn-secondary" target="_blank">
+                        <span>⭐</span> GitHub
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-badge" style="top: 10%; right: -10px;">
+                    <div class="badge-icon">🎵</div>
+                    <div>
+                        <div class="badge-text">6 Stereo Tracks</div>
+                        <div class="badge-subtext">Independent Outputs</div>
+                    </div>
+                </div>
+                <div class="floating-badge" style="bottom: 20%; left: -20px;">
+                    <div class="badge-icon">⚡</div>
+                    <div>
+                        <div class="badge-text">1ms Latency</div>
+                        <div class="badge-subtext">Bela Platform</div>
+                    </div>
+                </div>
+                <div class="hero-mockup">
+                    <div class="mockup-header">
+                        <div class="mockup-dot red"></div>
+                        <div class="mockup-dot yellow"></div>
+                        <div class="mockup-dot green"></div>
+                        <button class="demo-btn" id="liveDemoBtn">&#9654; Demo</button>
+                    </div>
+                    <div class="mockup-content">
+                        <div class="mockup-title">KBsample <span style="color: var(--accent-primary);">&#9679;</span> LIVE</div>
+                        <div class="mockup-keys">
+                            <div class="mockup-key sample" data-key="A" data-sample="kick_808.wav">A</div>
+                            <div class="mockup-key sample" data-key="B" data-sample="snare_crack.wav">B</div>
+                            <div class="mockup-key sample" data-key="C" data-sample="hihat_closed.wav">C</div>
+                            <div class="mockup-key sample" data-key="D" data-sample="hihat_open.wav">D</div>
+                            <div class="mockup-key sample" data-key="E" data-sample="clap_vinyl.wav">E</div>
+                            <div class="mockup-key sample" data-key="F" data-sample="rimshot_tight.wav">F</div>
+                            <div class="mockup-key sample" data-key="G" data-sample="tom_low.wav">G</div>
+                            <div class="mockup-key sample" data-key="H" data-sample="tom_mid.wav">H</div>
+                            <div class="mockup-key sample" data-key="I" data-sample="tom_high.wav">I</div>
+                            <div class="mockup-key sample" data-key="J" data-sample="crash_bright.wav">J</div>
+                            <div class="mockup-key sample" data-key="K" data-sample="cowbell_analog.wav">K</div>
+                            <div class="mockup-key sample" data-key="L" data-sample="shaker_16th.wav">L</div>
+                            <div class="mockup-key sample" data-key="M" data-sample="bass_deep.wav">M</div>
+                            <div class="mockup-key sample" data-key="N" data-sample="chord_minor.wav">N</div>
+                            <div class="mockup-key sample" data-key="O" data-sample="synth_hit.wav">O</div>
+                            <div class="mockup-key sample" data-key="P" data-sample="pluck_string.wav">P</div>
+                            <div class="mockup-key sample" data-key="Q" data-sample="sub_bass.wav">Q</div>
+                            <div class="mockup-key sample" data-key="R" data-sample="perc_click.wav">R</div>
+                            <div class="mockup-key sample" data-key="S" data-sample="ride_jazz.wav">S</div>
+                            <div class="mockup-key sample" data-key="T" data-sample="fx_sweep.wav">T</div>
+                        </div>
+                        <div class="mockup-display">
+                            <div id="liveStatus" style="color: var(--accent-success);">&#9632; READY</div>
+                            <div id="liveInfo">Track: 01 | Scene: 01 | BPM: 120</div>
+                            <div id="liveSample" style="margin-top: 8px;">Press A-T or click keys to play</div>
+                        </div>
+                        <div class="mockup-waveform">
+                            <canvas id="liveWaveform"></canvas>
+                        </div>
+                    </div>
+                    <div class="demo-hint">Press A-T on your keyboard or tap the keys above</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="section-header">
+            <span class="section-label">Features</span>
+            <h2 class="section-title">Everything You Need for Live Performance</h2>
+            <p class="section-subtitle">A complete hardware sampler system that fits in your hands</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⌨</div>
+                <h3 class="feature-title">Mechanical Keyboard Control</h3>
+                <p class="feature-desc">Use A-Z keys to trigger samples instantly. Each key is a dedicated sample slot with zero-latency response.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎹</div>
+                <h3 class="feature-title">6 Stereo Tracks</h3>
+                <p class="feature-desc">Independent audio outputs for each track. Route to mixer, effects, or record separately.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎵</div>
+                <h3 class="feature-title">16-Step Sequencer</h3>
+                <p class="feature-desc">Built-in sequencer with probability, micro-timing, and per-step velocity. Program patterns live or step-by-step.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔌</div>
+                <h3 class="feature-title">MIDI & Sync I/O</h3>
+                <p class="feature-desc">5-pin DIN MIDI in/out/thru plus Pocket Operator-style sync for linking with other gear.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">1ms Latency</h3>
+                <p class="feature-desc">Powered by Bela platform with ARM processor running real-time audio. No buffer clicks, no dropouts.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💾</div>
+                <h3 class="feature-title">Project & Scene Memory</h3>
+                <p class="feature-desc">Save 10 projects with 10 scenes each. Load configurations instantly with number keys.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Hardware Exploded View Section -->
+    <section class="section hardware-3d-section" id="hardware3d">
+        <div class="section-header">
+            <span class="section-label">Interactive Hardware View</span>
+            <h2 class="section-title">Explore the Build</h2>
+            <p class="section-subtitle">Click, drag, and explore every component in 3D. Custom enclosure designs meet off-the-shelf mechanical keyboard parts.</p>
+        </div>
+
+        <div class="hardware-3d-wrapper">
+            <div class="hardware-3d-toolbar">
+                <div class="hw3d-toolbar-left">
+                    <button class="hw3d-btn hw3d-btn-active" id="hw3dExplodeBtn" onclick="hardware3DToggleExplode()">
+                        <span class="hw3d-btn-icon">&#x2725;</span> Exploded View
+                    </button>
+                    <button class="hw3d-btn" id="hw3dAssembleBtn" onclick="hardware3DAssemble()">
+                        <span class="hw3d-btn-icon">&#x25A3;</span> Assembled
+                    </button>
+                    <button class="hw3d-btn" id="hw3dAutoRotateBtn" onclick="hardware3DToggleAutoRotate()">
+                        <span class="hw3d-btn-icon">&#x21BB;</span> Auto-Rotate
+                    </button>
+                    <button class="hw3d-btn" id="hw3dResetBtn" onclick="hardware3DResetCamera()">
+                        <span class="hw3d-btn-icon">&#x2316;</span> Reset View
+                    </button>
+                </div>
+                <div class="hw3d-toolbar-right">
+                    <label class="hw3d-slider-label">
+                        <span>Explosion</span>
+                        <input type="range" id="hw3dExplosionSlider" class="hw3d-slider" min="0" max="100" value="70">
+                    </label>
+                </div>
+            </div>
+
+            <div class="hardware-3d-container" id="hardware3dContainer">
+                <div class="hw3d-loading" id="hw3dLoading">
+                    <div class="hw3d-loading-spinner"></div>
+                    <span>Loading 3D View...</span>
+                </div>
+                <canvas id="hardware3dCanvas"></canvas>
+            </div>
+
+            <div class="hw3d-info-panel" id="hw3dInfoPanel">
+                <button class="hw3d-info-close" onclick="hardware3DCloseInfo()">&times;</button>
+                <div class="hw3d-info-icon" id="hw3dInfoIcon">&#x2699;</div>
+                <h3 class="hw3d-info-title" id="hw3dInfoTitle">Select a Component</h3>
+                <span class="hw3d-source-badge" id="hw3dInfoSource" style="display:none;"></span>
+                <p class="hw3d-info-desc" id="hw3dInfoDesc">Click on any part in the 3D view to see its specifications and details.</p>
+                <div class="hw3d-info-specs" id="hw3dInfoSpecs"></div>
+            </div>
+
+            <div class="hw3d-legend">
+                <div class="hw3d-legend-item"><span class="hw3d-legend-swatch" style="background: #2a2a3a;"></span> Enclosure</div>
+                <div class="hw3d-legend-item"><span class="hw3d-legend-swatch" style="background: #1a5c1a;"></span> PCBs</div>
+                <div class="hw3d-legend-item"><span class="hw3d-legend-swatch" style="background: #c0c0c0;"></span> Connectors</div>
+                <div class="hw3d-legend-item"><span class="hw3d-legend-swatch" style="background: #b08030;"></span> Hardware</div>
+                <div class="hw3d-legend-item"><span class="hw3d-legend-swatch" style="background: #00d4ff;"></span> Keyboard</div>
+            </div>
+        </div>
+
+        <div class="hw3d-feature-callouts">
+            <div class="hw3d-callout">
+                <div class="hw3d-callout-icon">&#x1F4D0;</div>
+                <h4>Custom + Off-the-shelf</h4>
+                <p>Parametric CAD enclosure paired with Cherry MX keyboard components</p>
+            </div>
+            <div class="hw3d-callout">
+                <div class="hw3d-callout-icon">&#x1F5B1;</div>
+                <h4>Interactive</h4>
+                <p>Orbit, zoom, and click components to explore specs</p>
+            </div>
+            <div class="hw3d-callout">
+                <div class="hw3d-callout-icon">&#x1F4A5;</div>
+                <h4>Exploded View</h4>
+                <p>See how every part fits together with the explosion slider</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specs Section -->
+    <section class="section" id="specs" style="background: var(--bg-secondary);">
+        <div class="section-header">
+            <span class="section-label">Technical Specifications</span>
+            <h2 class="section-title">Built on Proven Hardware</h2>
+        </div>
+        <div class="specs-grid">
+            <div class="spec-item">
+                <div class="spec-label">Sample Slots</div>
+                <div class="spec-value">26 (A-Z)</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Audio Tracks</div>
+                <div class="spec-value">6 Stereo</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Audio I/O</div>
+                <div class="spec-value">3.5mm Jacks</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Sample Rate</div>
+                <div class="spec-value">44.1 kHz</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Latency</div>
+                <div class="spec-value">&lt; 1ms</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">MIDI</div>
+                <div class="spec-value">In/Out/Thru</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Sync</div>
+                <div class="spec-value">PO Style</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Projects</div>
+                <div class="spec-value">10 × 10 Scenes</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Display</div>
+                <div class="spec-value">128×64 OLED</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-label">Power</div>
+                <div class="spec-value">12V DC</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive BoM Shop Section -->
+    <section class="section" id="bom">
+        <div class="section-header">
+            <span class="section-label">Interactive Parts Shop</span>
+            <h2 class="section-title">Build Your Own</h2>
+            <p class="section-subtitle">Add parts to your cart and checkout via Amazon with one click</p>
+        </div>
+
+        <p class="bom-shop-intro">
+            Browse the complete bill of materials below. Add individual parts to your cart, or use a quick-start config to load a recommended build. Amazon items support affiliate checkout.
+        </p>
+
+        <div class="bom-build-configs">
+            <button class="build-config-btn" onclick="loadConfig('core')">Core Build (Pre-built KB) &mdash; $708</button>
+            <button class="build-config-btn" onclick="loadConfig('custom')">Custom Keyboard Build &mdash; $739</button>
+            <button class="build-config-btn" onclick="loadConfig('full')">Full Build + Options &mdash; $751</button>
+            <button class="build-config-btn" onclick="loadConfig('clear')">Clear Cart</button>
+        </div>
+
+        <div id="bomShop"></div>
+
+        <div class="bom-summary">
+            <div class="bom-summary-item">
+                <div class="bom-summary-label">Full BOM Total</div>
+                <div class="bom-summary-value" id="bomTotal">$751.09</div>
+            </div>
+            <div class="bom-summary-item">
+                <div class="bom-summary-label">Components</div>
+                <div class="bom-summary-value" id="bomCount">0</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h2>🛒 Your Cart</h2>
+            <button class="cart-close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-drawer-body" id="cartDrawerBody">
+            <div class="cart-empty">
+                <div class="cart-empty-icon">🛒</div>
+                <p>Your cart is empty.<br>Browse the BOM and add parts to get started.</p>
+            </div>
+        </div>
+        <div class="cart-drawer-footer" id="cartDrawerFooter" style="display:none;">
+            <div class="cart-vendor-groups" id="cartVendorGroups"></div>
+            <div class="cart-totals">
+                <div class="cart-total-row">
+                    <span class="label">Subtotal</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="cart-total-row grand-total">
+                    <span>Total</span>
+                    <span id="cartGrandTotal">$0.00</span>
+                </div>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" onclick="checkout()">
+                Checkout Amazon Items →
+            </button>
+            <p class="cart-affiliate-note">Amazon purchases support this project via affiliate links. Non-Amazon items link to their vendor sites.</p>
+            <button class="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
+        </div>
+    </div>
+
+    <!-- Sticky Cart Summary Bar -->
+    <div class="cart-summary-bar" id="cartSummaryBar">
+        <div class="cart-summary-inner">
+            <div class="cart-summary-info">
+                <span class="cart-summary-count"><strong id="barItemCount">0</strong> items in cart</span>
+                <span class="cart-summary-total" id="barTotal">$0.00</span>
+            </div>
+            <div class="cart-summary-actions">
+                <button class="view-cart-btn" onclick="toggleCart()">View Cart</button>
+                <button class="checkout-btn-bar" onclick="checkout()">Checkout →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIY Tutorial Section -->
+    <section class="tutorial-section" id="tutorial">
+        <div class="tutorial-hero">
+            <div class="tutorial-hero-content">
+                <h1>Build Your KBsample</h1>
+                <p>A complete step-by-step guide to building your own mechanical keyboard sampler/groovebox</p>
+            </div>
+        </div>
+
+        <div class="tutorial-progress">
+            <div class="tutorial-progress-inner">
+                <div class="progress-steps">
+                    <div class="progress-step active" data-step="1">
+                        <span class="step-number">1</span>
+                        <span>Overview</span>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <span class="step-number">2</span>
+                        <span>Power Supply</span>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <span class="step-number">3</span>
+                        <span>Audio I/O</span>
+                    </div>
+                    <div class="progress-step" data-step="4">
+                        <span class="step-number">4</span>
+                        <span>MIDI</span>
+                    </div>
+                    <div class="progress-step" data-step="5">
+                        <span class="step-number">5</span>
+                        <span>Keyboard</span>
+                    </div>
+                    <div class="progress-step" data-step="6">
+                        <span class="step-number">6</span>
+                        <span>Software</span>
+                    </div>
+                    <div class="progress-step" data-step="7">
+                        <span class="step-number">7</span>
+                        <span>Final Assembly</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tutorial-content">
+            <!-- Step 1: Overview -->
+            <div class="tutorial-step" id="step1">
+                <div class="step-header">
+                    <div class="step-number-large">1</div>
+                    <div class="step-info">
+                        <h2>Project Overview</h2>
+                        <div class="step-meta">
+                            <span>⏱️ 30 minutes</span>
+                            <span>📖 Read this first</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-content">
+                    <div class="step-text">
+                        <p>KBsample is a hardware sampler and groovebox that transforms a mechanical keyboard into a live performance instrument. Each letter key (A-Z) triggers a different sample, while number keys switch between projects, scenes, and tracks depending on the mode.</p>
+                        
+                        <h3>What You're Building</h3>
+                        <p>The KBsample consists of these main components:</p>
+
+                        <div class="interactive-diagram">
+                            <div class="diagram-container">
+                                <div class="diagram-node" data-info="bela">
+                                    <div class="diagram-node-icon">🧠</div>
+                                    <div class="diagram-node-content">
+                                        <div class="diagram-node-title">Bela Platform</div>
+                                        <div class="diagram-node-desc">ARM processor running real-time audio</div>
+                                    </div>
+                                </div>
+                                <div class="diagram-connector"></div>
+                                <div class="diagram-node" data-info="gem">
+                                    <div class="diagram-node-icon">📦</div>
+                                    <div class="diagram-node-content">
+                                        <div class="diagram-node-title">Bela Gem I/O</div>
+                                        <div class="diagram-node-desc">Audio and GPIO expansion board</div>
+                                    </div>
+                                </div>
+                                <div class="diagram-connector"></div>
+                                <div class="diagram-node" data-info="audio">
+                                    <div class="diagram-node-icon">🔊</div>
+                                    <div class="diagram-node-content">
+                                        <div class="diagram-node-title">Audio Buffers</div>
+                                        <div class="diagram-node-desc">6 stereo output channels with op-amps</div>
+                                    </div>
+                                </div>
+                                <div class="diagram-connector"></div>
+                                <div class="diagram-node" data-info="midi">
+                                    <div class="diagram-node-icon">🎹</div>
+                                    <div class="diagram-node-content">
+                                        <div class="diagram-node-title">MIDI Interface</div>
+                                        <div class="diagram-node-desc">Opto-isolated 5-pin DIN connections</div>
+                                    </div>
+                                </div>
+                                <div class="diagram-connector"></div>
+                                <div class="diagram-node" data-info="keyboard">
+                                    <div class="diagram-node-icon">⌨️</div>
+                                    <div class="diagram-node-content">
+                                        <div class="diagram-node-title">Mechanical Keyboard</div>
+                                        <div class="diagram-node-desc">Your performance interface</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="diagram-details" id="info-bela">
+                                <h4>Bela Mini + BeagleBone</h4>
+                                <p>The Bela platform combines a BeagleBone Black ARM processor with a daughterboard (Gem) that provides analog and digital I/O. It runs a real-time Linux kernel with ultra-low latency audio processing.</p>
+                            </div>
+                            <div class="diagram-details" id="info-gem">
+                                <h4>Bela Gem</h4>
+                                <p>The Gem board provides 8 analog inputs and 8 analog outputs (4 stereo pairs), along with GPIO pins for keyboard scanning and control signals.</p>
+                            </div>
+                            <div class="diagram-details" id="info-audio">
+                                <h4>Audio Output Stage</h4>
+                                <p>Each stereo pair passes through an OPA2134 op-amp buffer to drive 3.5mm jacks at line level (-10dBV). These can connect to a mixer, headphones, or powered speakers.</p>
+                            </div>
+                            <div class="diagram-details" id="info-midi">
+                                <h4>MIDI Interface</h4>
+                                <p>The 6N138 optocoupler provides galvanic isolation between external MIDI devices and the Bela. Standard 5-pin DIN connectors allow connection to MIDI controllers, keyboards, or other gear.</p>
+                            </div>
+                            <div class="diagram-details" id="info-keyboard">
+                                <h4>Mechanical Keyboard</h4>
+                                <p>A standard USB mechanical keyboard (or direct matrix) connects to the Bela. Each key press triggers a sample instantly with no perceptible latency.</p>
+                            </div>
+                        </div>
+
+                        <h3>Tools Required</h3>
+                        <ul>
+                            <li>Soldering iron (temperature controlled, 60W recommended)</li>
+                            <li>Digital multimeter</li>
+                            <li>Wire strippers</li>
+                            <li>Crimping tool for Dupont connectors</li>
+                            <li>Small Phillips screwdriver</li>
+                            <li>Helping hands or vise</li>
+                        </ul>
+
+                        <h3>Before You Begin</h3>
+                        <p>Review all safety guidelines for working with electronics. The power supply operates at 12V and generates some heat. Always disconnect power before making connections.</p>
+                    </div>
+
+                    <div class="step-image">
+                        <div class="step-image-placeholder">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                            <span>System Block Diagram</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Power Supply -->
+            <div class="tutorial-step" id="step2">
+                <div class="step-header">
+                    <div class="step-number-large">2</div>
+                    <div class="step-info">
+                        <h2>Build the Power Supply</h2>
+                        <div class="step-meta">
+                            <span>⏱️ 45 minutes</span>
+                            <span>⚡ Medium difficulty</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-content">
+                    <div class="step-text">
+                        <p>The power supply takes 12V DC input and generates the regulated voltages needed by the system: 5V for Bela and digital logic, and 3.3V for OLED display and GPIO.</p>
+
+                        <h3>Parts Needed</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">12V 3A Power Supply</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">2.1mm Barrel Jack Panel Mount</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">MP1584 Buck Converter Module (5V)</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">LM2596 Buck Converter Module (3.3V)</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">470µF 25V Capacitor</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">1N5819 Schottky Diode (reverse protection)</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">2A Fuse Holder + Fuse</span>
+                            </div>
+                        </div>
+
+                        <h3>Step-by-Step Instructions</h3>
+                        
+                        <h4>1. Install the Barrel Jack</h4>
+                        <p>Mount the 2.1mm barrel jack to your enclosure or perfboard. This is where you'll connect the 12V power supply. The center pin should be positive (+).</p>
+
+                        <h4>2. Add Reverse Protection</h4>
+                        <p>Solder the 1N5819 Schottky diode across the power lines with the cathode (marked end) toward the center pin. This prevents damage if you connect the power supply backwards.</p>
+
+                        <h4>3. Install the Fuse</h4>
+                        <p>Add the 2A fuse holder in series with the positive line. This protects against short circuits. The fuse should be the first component after the barrel jack.</p>
+
+                        <h4>4. Connect Input Capacitor</h4>
+                        <p>Add the 470µF capacitor across the 12V input and ground. Watch the polarity—the positive leg goes to 12V. This smooths out any fluctuations from the power supply.</p>
+
+                        <h4>5. Wire the Buck Converters</h4>
+                        <p>Connect the 12V input to both buck converter modules. Adjust the MP1584 to output exactly 5V, and the LM2596 to output exactly 3.3V. Test with a multimeter before connecting any devices.</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-filename">
+                                    <span class="code-lang">BOM</span>
+                                    power_supply_parts.csv
+                                </span>
+                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            </div>
+                            <div class="code-content">
+                                <pre><code class="language-csv">qty,description,part,vendor,price
+1,12V 3A Supply,MW3-NA,Amazon,$12.99
+1,Barrel Jack,PJ-202A,Digikey,$0.71
+1,MP1584 5V Module,-,Amazon,$6.99
+1,LM2596 3.3V Module,-,Amazon,$5.99
+1,470uF 25V Cap,UVR1E471MED,Digikey,$0.72
+1,1N5819 Diode,1N5819,Digikey,$0.12
+1,Fuse 2A,0218002.MXP,Digikey,$0.41</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="wiring-diagram">
+                            <h4 style="margin-bottom: 1rem; color: var(--accent-primary);">⚡ Power Supply Wiring Diagram</h4>
+                            <svg class="wiring-svg" viewBox="0 0 800 400">
+                                <!-- Background -->
+                                <rect x="0" y="0" width="800" height="400" fill="#12121a"/>
+                                
+                                <!-- Power Supply Input -->
+                                <g class="component" data-name="psu">
+                                    <rect x="20" y="160" width="80" height="80" rx="8" fill="#1a1a24" stroke="#2a2a3a" stroke-width="2"/>
+                                    <text x="60" y="195" text-anchor="middle" fill="#a0a0b0" font-size="12">12V DC</text>
+                                    <text x="60" y="215" text-anchor="middle" fill="#a0a0b0" font-size="10">Power</text>
+                                    <text x="60" y="235" text-anchor="middle" fill="#606070" font-size="9">Input</text>
+                                </g>
+                                
+                                <!-- Wire from PSU to Diode -->
+                                <line x1="100" y1="200" x2="150" y2="200" class="wire"/>
+                                
+                                <!-- Schottky Diode -->
+                                <g class="component" data-name="diode">
+                                    <rect x="150" y="170" width="60" height="60" rx="4" fill="#1a1a24" stroke="#2a2a3a" stroke-width="2"/>
+                                    <text x="180" y="195" text-anchor="middle" fill="#ffaa00" font-size="10">1N5819</text>
+                                    <text x="180" y="215" text-anchor="middle" fill="#606070" font-size="9">Schottky</text>
+                                    <polygon points="180,180 195,190 180,200 165,190" fill="#ffaa00"/>
+                                    <line x1="165" y1="190" x2="150" y2="190" class="wire" style="stroke: #ffaa00"/>
+                                    <line x1="195" y1="190" x2="210" y2="190" class="wire" style="stroke: #ffaa00"/>
+                                </g>
+                                
+                                <!-- Wire from Diode to Fuse -->
+                                <line x1="210" y1="190" x2="280" y2="190" class="wire" style="stroke: #ffaa00"/>
+                                
+                                <!-- Fuse -->
+                                <g class="component" data-name="fuse">
+                                    <rect x="280" y="170" width="60" height="60" rx="4" fill="#1a1a24" stroke="#2a2a3a" stroke-width="2"/>
+                                    <text x="310" y="195" text-anchor="middle" fill="#ff4466" font-size="10">2A</text>
+                                    <text x="310" y="215" text-anchor="middle" fill="#606070" font-size="9">FUSE</text>
+                                    <rect x="290" y="188" width="40" height="4" fill="#ff4466"/>
+                                </g>
+                                
+                                <!-- Wire from Fuse to Caps -->
+                                <line x1="340" y1="200" x2="380" y2="200" class="wire"/>
+                                
+                                <!-- Input Capacitor -->
+                                <g class="component" data-name="cap">
+                                    <rect x="380" y="170" width="70" height="60" rx="4" fill="#1a1a24" stroke="#2a2a3a" stroke-width="2"/>
+                                    <text x="415" y="195" text-anchor="middle" fill="#00d4ff" font-size="10">470µF</text>
+                                    <text x="415" y="215" text-anchor="middle" fill="#606070" font-size="9">25V</text>
+                                    <line x1="415" y1="180" x2="415" y2="190" class="wire" style="stroke: #00d4ff"/>
+                                    <text x="445" y="175" fill="#606070" font-size="8">+</text>
+                                </g>
+                                
+                                <!-- Wire to Buck Converters -->
+                                <line x1="450" y1="200" x2="500" y2="200" class="wire"/>
+                                <line x1="500" y1="200" x2="500" y2="100" class="wire"/>
+                                <line x1="500" y1="200" x2="500" y2="300" class="wire"/>
+                                
+                                <!-- 5V Buck Converter -->
+                                <g class="component" data-name="buck5v">
+                                    <rect x="440" y="50" width="120" height="80" rx="8" fill="#1a1a24" stroke="#00ff88" stroke-width="2"/>
+                                    <text x="500" y="80" text-anchor="middle" fill="#00ff88" font-size="12">MP1584</text>
+                                    <text x="500" y="100" text-anchor="middle" fill="#00d4ff" font-size="14">+5V @ 3A</text>
+                                    <circle cx="500" cy="115" r="5" fill="#00ff88"/>
+                                </g>
+                                
+                                <!-- 3.3V Buck Converter -->
+                                <g class="component" data-name="buck33v">
+                                    <rect x="440" y="250" width="120" height="80" rx="8" fill="#1a1a24" stroke="#00ff88" stroke-width="2"/>
+                                    <text x="500" y="280" text-anchor="middle" fill="#00ff88" font-size="12">LM2596</text>
+                                    <text x="500" y="300" text-anchor="middle" fill="#00d4ff" font-size="14">+3.3V @ 2A</text>
+                                    <circle cx="500" cy="315" r="5" fill="#00ff88"/>
+                                </g>
+                                
+                                <!-- Output Labels -->
+                                <text x="580" y="90" fill="#606070" font-size="10">→ Bela 5V</text>
+                                <text x="580" y="110" fill="#606070" font-size="10">→ USB 5V</text>
+                                <text x="580" y="290" fill="#606070" font-size="10">→ OLED VCC</text>
+                                <text x="580" y="310" fill="#606070" font-size="10">→ GPIO Pull-ups</text>
+                                
+                                <!-- Ground Symbol -->
+                                <g transform="translate(50, 300)">
+                                    <line x1="0" y1="0" x2="0" y2="10" class="wire"/>
+                                    <line x1="-15" y1="10" x2="15" y2="10" class="wire"/>
+                                    <line x1="-10" y1="15" x2="10" y2="15" class="wire"/>
+                                    <line x1="-5" y1="20" x2="5" y2="20" class="wire"/>
+                                    <text x="25" y="15" fill="#606070" font-size="10">GND</text>
+                                </g>
+                                
+                                <!-- Legend -->
+                                <rect x="600" y="50" width="180" height="100" rx="8" fill="#16161f" stroke="#2a2a3a"/>
+                                <text x="620" y="70" fill="#a0a0b0" font-size="11" font-weight="bold">Legend</text>
+                                <line x1="620" y1="90" x2="660" y2="90" class="wire" style="stroke: #ffaa00"/>
+                                <text x="670" y="93" fill="#606070" font-size="9">Power (+)</text>
+                                <line x1="620" y1="110" x2="660" y2="110" class="wire"/>
+                                <text x="670" y="113" fill="#606070" font-size="9">Signal</text>
+                                <rect x="620" y="125" width="10" height="10" fill="#00ff88"/>
+                                <text x="670" y="133" fill="#606070" font-size="9">Power OK</text>
+                            </svg>
+                        </div>
+
+                        <h3>Testing the Power Supply</h3>
+                        <ol>
+                            <li>Connect the 12V power supply but do not connect to Bela yet</li>
+                            <li>Measure voltage across the 5V output with a multimeter</li>
+                            <li>Adjust the potentiometer on the MP1584 until you read exactly 5.00V</li>
+                            <li>Measure voltage across the 3.3V output</li>
+                            <li>Adjust the LM2596 until you read exactly 3.30V</li>
+                            <li>Verify both outputs remain stable for 5 minutes</li>
+                        </ol>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-filename">
+                                    <span class="code-lang">C++</span>
+                                    VoltageTest.ino
+                                </span>
+                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            </div>
+                            <div class="code-content">
+                                <pre><code class="language-cpp">// Simple voltage check - connect multimeter directly
+// No code needed, just verify with hardware measurements
+
+void checkPowerSupply() {
+    // Expected readings:
+    // Input:  12.0V ± 0.5V (from wall adapter)
+    // Output: 5.0V ± 0.1V (for Bela digital logic)
+    // Output: 3.3V ± 0.1V (for OLED, GPIO)
+    
+    // Warning thresholds:
+    // If 5V rail drops below 4.8V under load, increase supply current rating
+    // If 3.3V rail drops below 3.1V, check LM2596 connections
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Audio I/O -->
+            <div class="tutorial-step" id="step3">
+                <div class="step-header">
+                    <div class="step-number-large">3</div>
+                    <div class="step-info">
+                        <h2>Build the Audio Output Stage</h2>
+                        <div class="step-meta">
+                            <span>⏱️ 60 minutes</span>
+                            <span>🔧 Medium difficulty</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-content">
+                    <div class="step-text">
+                        <p>The Bela Gem outputs analog signals that need buffering and level shifting to drive line-level inputs on mixers and audio interfaces. We'll build six stereo output channels using OPA2134 dual op-amps.</p>
+
+                        <h3>Circuit Overview</h3>
+                        <p>Each stereo channel uses a simple non-inverting buffer configuration. The op-amp provides current gain to drive the 3.5mm jack outputs at -10dBV line level.</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-filename">
+                                    <span class="code-lang">SCHEMATIC</span>
+                                    audio_buffer.sch
+                                </span>
+                            </div>
+                            <div class="code-content">
+                                <pre><code class="language-text">Audio Buffer Circuit - Per Stereo Channel
+========================================
+
+                    10µF
+ Bela DAC ───────┬──────┬─────────────┐
+    OUT          │      │             │
+                 │  100Ω│      ┌──────┴──────┐
+                 └──┬───┘      │              │
+                    │          │   OPA2134    │
+                    │      ────┤   Non-Invert │──────┐
+                    │      │    │   Buffer     │      │
+                    │      │    └─────────────┘      │
+                    │      │                         │
+                    │      └───────┬─────────────────┘
+                    │              │
+                    │              │  10µF
+                    │              │
+                    └──────────────┴───────── GND
+
+                        │
+                        │  100Ω
+                        │
+                        ▼
+                    3.5mm JACK
+                    TIP (L) / RING (R)
+
+Component Values:
+- R_in: 100Ω (input limiting)
+- C_in: 10µF (DC blocking)
+- C_filter: 10µF (power supply decoupling)
+- Op-amp: OPA2134 (audio grade)</code></pre>
+                            </div>
+                        </div>
+
+                        <h3>Parts Needed (per channel pair)</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">OPA2134 Dual Op-Amp (1 per 2 channels)</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">100Ω Resistors (x2 per channel)</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">10µF Capacitors (x2 per channel)</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">3.5mm Stereo Jack</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">Protoboard or Custom PCB</span>
+                            </div>
+                        </div>
+
+                        <h3>Assembly Steps</h3>
+                        
+                        <h4>Step 1: Prepare the Protoboard</h4>
+                        <p>Mark out the areas for each channel pair. Leave space for mounting holes and input/output connections. A 70x50mm board works well for one stereo channel.</p>
+
+                        <h4>Step 2: Install the Op-Amp Socket</h4>
+                        <p>If using a socket, solder it first. If soldering directly, be careful with heat—OPA2134 is sensitive to overheating. Use a socket for easier replacement.</p>
+
+                        <h4>Step 3: Add Input Components</h4>
+                        <p>Solder the 100Ω input resistors and 10µF coupling capacitors. The capacitor goes in series with the signal path to block DC offset from the Bela DAC.</p>
+
+                        <h4>Step 4: Wire the Output</h4>
+                        <p>Connect the output of each op-amp channel through a 100Ω resistor to the corresponding tip (L) and ring (R) of the 3.5mm jack. Connect the sleeve to ground.</p>
+
+                        <h4>Step 5: Power Decoupling</h4>
+                        <p>Add 10µF capacitors between each power rail (+5V) and ground, as close to the op-amp as possible. This filters noise from the power supply.</p>
+
+                        <div class="wiring-diagram">
+                            <h4 style="margin-bottom: 1rem; color: var(--accent-primary);">🎸 Audio Buffer - Bela to Jack</h4>
+                            <svg class="wiring-svg" viewBox="0 0 800 350">
+                                <!-- Background -->
+                                <rect x="0" y="0" width="800" height="350" fill="#12121a"/>
+                                
+                                <!-- Bela Gem Section -->
+                                <g class="component">
+                                    <rect x="20" y="100" width="120" height="150" rx="8" fill="#1a1a24" stroke="#2a2a3a" stroke-width="2"/>
+                                    <text x="80" y="120" text-anchor="middle" fill="#a0a0b0" font-size="12" font-weight="bold">Bela Gem</text>
+                                    
+                                    <!-- DAC outputs -->
+                                    <text x="35" y="145" fill="#606070" font-size="9">DAC0</text>
+                                    <line x1="70" y1="142" x2="90" y2="142" class="wire" style="stroke: #00d4ff"/>
+                                    <circle cx="70" cy="142" r="3" fill="#00d4ff"/>
+                                    
+                                    <text x="35" y="165" fill="#606070" font-size="9">DAC1</text>
+                                    <line x1="70" y1="162" x2="90" y2="162" class="wire" style="stroke: #00d4ff"/>
+                                    <circle cx="70" cy="162" r="3" fill="#00d4ff"/>
+                                    
+                                    <text x="35" y="185" fill="#606070" font-size="9">DAC2</text>
+                                    <line x1="70" y1="182" x2="90" y2="182" class="wire" style="stroke: #7b61ff"/>
+                                    <circle cx="70" cy="182" r="3" fill="#7b61ff"/>
+                                    
+                                    <text x="35" y="205" fill="#606070" font-size="9">DAC3</text>
+                                    <line x1="70" y1="202" x2="90" y2="202" class="wire" style="stroke: #7b61ff"/>
+                                    <circle cx="70" cy="202" r="3" fill="#7b61ff"/>
+                                    
+                                    <text x="35" y="235" fill="#606070" font-size="9">GND</text>
+                                    <line x1="70" y1="232" x2="90" y2="232" class="wire"/>
+                                </g>
+                                
+                                <!-- Op-Amp Section -->
+                                <g class="component">
+                                    <rect x="250" y="80" width="150" height="180" rx="8" fill="#1a1a24" stroke="#00ff88" stroke-width="2"/>
+                                    <text x="325" y="105" text-anchor="middle" fill="#00ff88" font-size="12" font-weight="bold">OPA2134</text>
+                                    <text x="325" y="120" text-anchor="middle" fill="#606070" font-size="10">Dual Op-Amp</text>
+                                    
+                                    <!-- Pin labels -->
+                                    <text x="260" y="145" fill="#ff61dc" font-size="8">+IN L</text>
+                                    <text x="260" y="165" fill="#ff61dc" font-size="8">-IN L</text>
+                                    <text x="260" y="185" fill="#ff61dc" font-size="8">OUT L</text>
+                                    <text x="260" y="215" fill="#ff61dc" font-size="8">+IN R</text>
+                                    <text x="260" y="235" fill="#ff61dc" font-size="8">-IN R</text>
+                                    <text x="260" y="255" fill="#ff61dc" font-size="8">OUT R</text>
+                                    
+                                    <!-- Op-amp symbol -->
+                                    <polygon points="340,140 340,170 365,155" fill="none" stroke="#00ff88" stroke-width="1.5"/>
+                                    <text x="370" y="155" fill="#00ff88" font-size="10">+</text>
+                                </g>
+                                
+                                <!-- Capacitors -->
+                                <g class="component">
+                                    <rect x="420" y="100" width="60" height="60" rx="4" fill="#1a1a24" stroke="#2a2a3a"/>
+                                    <text x="450" y="125" text-anchor="middle" fill="#00d4ff" font-size="10">10µF</text>
+                                    <text x="450" y="140" text-anchor="middle" fill="#606070" font-size="8">INPUT</text>
+                                    <text x="450" y="150" text-anchor="middle" fill="#606070" font-size="8">Coup.</text>
+                                    <line x1="450" y1="160" x2="450" y2="170" class="wire" style="stroke: #00d4ff"/>
+                                </g>
+                                
+                                <!-- Output Jack -->
+                                <g class="component">
+                                    <rect x="550" y="100" width="100" height="120" rx="8" fill="#1a1a24" stroke="#2a2a3a" stroke-width="2"/>
+                                    <text x="600" y="125" text-anchor="middle" fill="#a0a0b0" font-size="11" font-weight="bold">3.5mm Jack</text>
+                                    
+                                    <!-- Jack symbol -->
+                                    <circle cx="600" cy="160" r="20" fill="none" stroke="#ffaa00" stroke-width="2"/>
+                                    <text x="600" y="195" text-anchor="middle" fill="#ffaa00" font-size="8">RING</text>
+                                    
+                                    <circle cx="600" cy="180" r="4" fill="#ffaa00"/>
+                                    <text x="600" y="165" text-anchor="middle" fill="#ffaa00" font-size="8">TIP (L)</text>
+                                    
+                                    <rect x="590" y="195" width="20" height="10" fill="#606070"/>
+                                    <text x="600" y="225" text-anchor="middle" fill="#606070" font-size="8">SLEEVE</text>
+                                </g>
+                                
+                                <!-- Wires - Left Channel -->
+                                <line x1="140" y1="162" x2="200" y2="162" class="wire" style="stroke: #00d4ff"/>
+                                <text x="170" y="155" fill="#606070" font-size="8">100Ω</text>
+                                
+                                <line x1="200" y1="162" x2="260" y2="162" class="wire" style="stroke: #00d4ff"/>
+                                <circle cx="260" cy="162" r="3" fill="#00d4ff"/>
+                                
+                                <line x1="310" y1="162" x2="370" y2="162" class="wire" style="stroke: #00d4ff"/>
+                                <line x1="370" y1="162" x2="420" y2="130" class="wire" style="stroke: #00d4ff"/>
+                                
+                                <line x1="480" y1="130" x2="530" y2="162" class="wire" style="stroke: #00d4ff"/>
+                                <line x1="530" y1="162" x2="550" y2="162" class="wire" style="stroke: #00d4ff"/>
+                                
+                                <!-- Wires - Right Channel -->
+                                <line x1="140" y1="202" x2="200" y2="202" class="wire" style="stroke: #7b61ff"/>
+                                <text x="170" y="195" fill="#606070" font-size="8">100Ω</text>
+                                
+                                <line x1="200" y1="202" x2="260" y2="202" class="wire" style="stroke: #7b61ff"/>
+                                <circle cx="260" cy="202" r="3" fill="#7b61ff"/>
+                                
+                                <line x1="310" y1="202" x2="370" y2="202" class="wire" style="stroke: #7b61ff"/>
+                                <line x1="370" y1="202" x2="420" y2="165" class="wire" style="stroke: #7b61ff"/>
+                                
+                                <line x1="480" y1="165" x2="530" y2="195" class="wire" style="stroke: #7b61ff"/>
+                                <line x1="530" y1="195" x2="600" y2="195" class="wire" style="stroke: #7b61ff"/>
+                                
+                                <!-- Ground connections -->
+                                <line x1="140" y1="232" x2="600" y2="232" class="wire"/>
+                                <line x1="600" y1="205" x2="600" y2="220" class="wire"/>
+                                
+                                <!-- Labels -->
+                                <text x="400" y="300" fill="#a0a0b0" font-size="11">Audio Output Stage - Single Channel Pair</text>
+                                
+                                <!-- Pinout Table -->
+                                <rect x="50" y="280" width="700" height="50" rx="4" fill="#16161f" stroke="#2a2a3a"/>
+                                <text x="70" y="300" fill="#606070" font-size="9">Pin</text>
+                                <text x="70" y="315" fill="#ff61dc" font-size="9">1</text>
+                                <text x="120" y="300" fill="#606070" font-size="9">Signal</text>
+                                <text x="120" y="315" fill="#00d4ff" font-size="9">Left Input</text>
+                                <text x="220" y="300" fill="#606070" font-size="9">Pin</text>
+                                <text x="220" y="315" fill="#ff61dc" font-size="9">2</text>
+                                <text x="270" y="300" fill="#606070" font-size="9">Signal</text>
+                                <text x="270" y="315" fill="#606070" font-size="9">GND</text>
+                                <text x="370" y="300" fill="#606070" font-size="9">Pin</text>
+                                <text x="370" y="315" fill="#ff61dc" font-size="9">8</text>
+                                <text x="420" y="300" fill="#606070" font-size="9">Signal</text>
+                                <text x="420" y="315" fill="#ff61dc" font-size="9">V+ (+5V)</text>
+                                <text x="520" y="300" fill="#606070" font-size="9">Pin</text>
+                                <text x="520" y="315" fill="#ff61dc" font-size="9">4</text>
+                                <text x="570" y="300" fill="#606070" font-size="9">Signal</text>
+                                <text x="570" y="315" fill="#00ff88" font-size="9">Left Out</text>
+                                <text x="670" y="300" fill="#606070" font-size="9">Pin</text>
+                                <text x="670" y="315" fill="#ff61dc" font-size="9">5</text>
+                                <text x="720" y="300" fill="#606070" font-size="9">Signal</text>
+                                <text x="720" y="315" fill="#00ff88" font-size="9">Right Out</text>
+                            </svg>
+                        </div>
+
+                        <h3>Testing Audio Outputs</h3>
+                        <ol>
+                            <li>Connect Bela to your computer and power it up</li>
+                            <li>Open Bela IDE and run a simple sine wave test on DAC0</li>
+                            <li>Connect the first output channel to powered speakers</li>
+                            <li>You should hear a clean tone at the expected frequency</li>
+                            <li>Test all six channels by changing the DAC pin in code</li>
+                        </ol>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-filename">
+                                    <span class="code-lang">C++</span>
+                                    AudioTest.cpp
+                                </span>
+                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            </div>
+                            <div class="code-content">
+                                <pre><code class="language-cpp">// KBsample - Audio Test
+// Tests all 6 audio output channels
+
+#include <Bela.h>
+
+// Test frequencies for each channel (Hz)
+float gTestFreqs[6] = {261.63, 293.66, 329.63, 349.23, 392.00, 440.00}; // C4 to A4
+
+bool setup(BelaContext* context, void* userData) {
+    // All channels auto-configured by Bela
+    return true;
+}
+
+void render(BelaContext* context, void* userData) {
+    for(unsigned int n = 0; n < context->audioFrames; n++) {
+        float time = (float)n / context->audioSampleRate;
+        
+        // Output test tone on all 6 channels
+        for(int ch = 0; ch < 6; ch++) {
+            float phase = 2.0 * M_PI * gTestFreqs[ch] * time;
+            float sample = 0.3f * sinf(phase); // 30% amplitude
+            
+            // Write to left and right of each pair
+            audioWrite(context, n, ch * 2, sample);
+            audioWrite(context, n, ch * 2 + 1, sample);
+        }
+    }
+}
+
+void cleanup(BelaContext* context, void* userData) {
+    // Cleanup if needed
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: MIDI -->
+            <div class="tutorial-step" id="step4">
+                <div class="step-header">
+                    <div class="step-number-large">4</div>
+                    <div class="step-info">
+                        <h2>Build the MIDI Interface</h2>
+                        <div class="step-meta">
+                            <span>⏱️ 45 minutes</span>
+                            <span>🔧 Medium difficulty</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-content">
+                    <div class="step-text">
+                        <p>The MIDI interface provides bidirectional communication with external MIDI devices. The 6N138 optocoupler provides galvanic isolation to protect against ground loops and voltage spikes.</p>
+
+                        <h3>MIDI Circuit Design</h3>
+                        <p>MIDI uses a current-loop signaling scheme. The 6N138 detects incoming current and converts it to a logic signal for the Bela. Standard 5-pin DIN connectors are used for all three ports (In, Out, Thru).</p>
+
+                        <div class="wiring-diagram">
+                            <h4 style="margin-bottom: 1rem; color: var(--accent-primary);">🎹 MIDI Interface Circuit</h4>
+                            <svg class="wiring-svg" viewBox="0 0 800 300">
+                                <!-- Background -->
+                                <rect x="0" y="0" width="800" height="300" fill="#12121a"/>
+                                
+                                <!-- External MIDI Device -->
+                                <g class="component">
+                                    <rect x="20" y="100" width="100" height="100" rx="8" fill="#1a1a24" stroke="#2a2a3a" stroke-width="2"/>
+                                    <text x="70" y="135" text-anchor="middle" fill="#a0a0b0" font-size="11" font-weight="bold">External</text>
+                                    <text x="70" y="150" text-anchor="middle" fill="#a0a0b0" font-size="11" font-weight="bold">MIDI</text>
+                                    <text x="70" y="170" text-anchor="middle" fill="#606070" font-size="9">Controller</text>
+                                    
+                                    <!-- DIN connector -->
+                                    <circle cx="50" cy="190" r="4" fill="#ffaa00"/>
+                                    <circle cx="70" cy="190" r="4" fill="#ffaa00"/>
+                                    <circle cx="90" cy="190" r="4" fill="#ffaa00"/>
+                                    <text x="70" y="205" text-anchor="middle" fill="#606070" font-size="8">DIN 5</text>
+                                </g>
+                                
+                                <!-- MIDI Cable -->
+                                <g>
+                                    <line x1="120" y1="190" x2="200" y2="190" class="wire" style="stroke: #ffaa00"/>
+                                    <text x="160" y="180" text-anchor="middle" fill="#606070" font-size="8">MIDI</text>
+                                    <text x="160" y="205" text-anchor="middle" fill="#606070" font-size="8">Cable</text>
+                                </g>
+                                
+                                <!-- 220Ω Resistor -->
+                                <g class="component">
+                                    <rect x="200" y="170" width="40" height="40" rx="4" fill="#1a1a24" stroke="#2a2a3a"/>
+                                    <text x="220" y="185" text-anchor="middle" fill="#ff4466" font-size="10">220Ω</text>
+                                    <text x="220" y="200" text-anchor="middle" fill="#606070" font-size="8">R_in</text>
+                                    <line x1="240" y1="190" x2="270" y2="190" class="wire" style="stroke: #ffaa00"/>
+                                </g>
+                                
+                                <!-- Optocoupler 6N138 -->
+                                <g class="component">
+                                    <rect x="270" y="80" width="120" height="140" rx="8" fill="#1a1a24" stroke="#00ff88" stroke-width="2"/>
+                                    <text x="330" y="105" text-anchor="middle" fill="#00ff88" font-size="12" font-weight="bold">6N138</text>
+                                    <text x="330" y="120" text-anchor="middle" fill="#606070" font-size="10">Optocoupler</text>
+                                    
+                                    <!-- Pinout -->
+                                    <text x="280" y="145" fill="#ff61dc" font-size="8">1</text>
+                                    <text x="280" y="160" fill="#606070" font-size="7">Anode</text>
+                                    <text x="280" y="170" fill="#606070" font-size="7">(MIDI+)</text>
+                                    
+                                    <text x="280" y="195" fill="#ff61dc" font-size="8">2</text>
+                                    <text x="280" y="205" fill="#606070" font-size="7">Cathode</text>
+                                    
+                                    <text x="380" y="145" fill="#ff61dc" font-size="8">3</text>
+                                    <text x="380" y="155" fill="#606070" font-size="7">GND</text>
+                                    
+                                    <text x="380" y="180" fill="#ff61dc" font-size="8">5</text>
+                                    <text x="380" y="190" fill="#606070" font-size="7">VCC</text>
+                                    <text x="380" y="200" fill="#606070" font-size="7">(5V)</text>
+                                    
+                                    <text x="380" y="220" fill="#ff61dc" font-size="8">6</text>
+                                    <text x="380" y="230" fill="#00ff88" font-size="7">Output</text>
+                                    <text x="380" y="240" fill="#606070" font-size="7">(Bela RX)</text>
+                                    
+                                    <!-- Internal symbol -->
+                                    <rect x="305" y="140" width="40" height="50" fill="none" stroke="#00ff88" stroke-width="1"/>
+                                    <circle cx="320" cy="155" r="8" fill="none" stroke="#ffaa00" stroke-width="1"/>
+                                    <line x1="280" y1="165" x2="305" y2="165" class="wire"/>
+                                    <line x1="345" y1="165" x2="380" y2="190" class="wire" style="stroke: #00ff88"/>
+                                </g>
+                                
+                                <!-- Bela GPIO -->
+                                <g class="component">
+                                    <rect x="450" y="100" width="100" height="100" rx="8" fill="#1a1a24" stroke="#2a2a3a" stroke-width="2"/>
+                                    <text x="500" y="135" text-anchor="middle" fill="#a0a0b0" font-size="11" font-weight="bold">Bela</text>
+                                    <text x="500" y="155" text-anchor="middle" fill="#00d4ff" font-size="10">GPIO5</text>
+                                    <text x="500" y="170" text-anchor="middle" fill="#606070" font-size="9">MIDI RX</text>
+                                    
+                                    <line x1="450" y1="165" x2="430" y2="165" class="wire" style="stroke: #00ff88"/>
+                                    <circle cx="430" cy="165" r="3" fill="#00ff88"/>
+                                </g>
+                                
+                                <!-- Ground connection -->
+                                <g>
+                                    <text x="460" y="210" fill="#606070" font-size="9">GND</text>
+                                    <line x1="400" y1="220" x2="500" y2="220" class="wire"/>
+                                    <line x1="500" y1="200" x2="500" y2="220" class="wire"/>
+                                </g>
+                                
+                                <!-- Legend -->
+                                <rect x="600" y="100" width="180" height="100" rx="4" fill="#16161f" stroke="#2a2a3a"/>
+                                <text x="620" y="120" fill="#a0a0b0" font-size="10" font-weight="bold">DIN Pinout</text>
+                                <text x="620" y="140" fill="#606070" font-size="9">Pin 1: Shield/GND</text>
+                                <text x="620" y="155" fill="#606070" font-size="9">Pin 2: Not connected</text>
+                                <text x="620" y="170" fill="#606070" font-size="9">Pin 3: Not connected</text>
+                                <text x="620" y="185" fill="#ffaa00" font-size="9">Pin 4: MIDI IN+ (220Ω)</text>
+                                <text x="620" y="200" fill="#606070" font-size="9">Pin 5: MIDI IN-</text>
+                            </svg>
+                        </div>
+
+                        <h3>Parts Needed</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">6N138 Optocoupler</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">MC3403 or TL074 Quad Op-Amp</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">3× 5-Pin DIN Connectors</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">220Ω Resistor</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">10µF Capacitor</span>
+                            </div>
+                        </div>
+
+                        <h3>MIDI Output (Bela → External)</h3>
+                        <p>The MIDI output is simpler—just a 220Ω resistor in series with Bela's GPIO4 (MIDI TX). The external device provides the optocoupler on its input.</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-filename">
+                                    <span class="code-lang">C++</span>
+                                    MidiHandler.h
+                                </span>
+                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            </div>
+                            <div class="code-content">
+                                <pre><code class="language-cpp">// KBsample - MIDI Handler
+// Handles MIDI in/out and real-time clock
+
+#ifndef MIDI_HANDLER_H
+#define MIDI_HANDLER_H
+
+#include <functional>
+
+class MidiHandler {
+public:
+    using MidiCallback = std::function<void(uint8_t status, uint8_t note, uint8_t velocity)>;
+    
+    MidiHandler();
+    ~MidiHandler();
+    
+    bool init(const char* devicePath = "/dev/midi1");
+    void processMidiIn(MidiCallback callback);
+    
+    // MIDI output functions
+    void sendNoteOn(int channel, int note, int velocity);
+    void sendNoteOff(int channel, int note);
+    void sendControlChange(int channel, int controller, int value);
+    void sendPitchBend(int channel, int value);
+    void sendClock();
+    void sendStart();
+    void sendStop();
+    
+private:
+    int fdIn_ = -1;
+    int fdOut_ = -1;
+};
+
+#endif // MIDI_HANDLER_H</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5: Keyboard Integration -->
+            <div class="tutorial-step" id="step5">
+                <div class="step-header">
+                    <div class="step-number-large">5</div>
+                    <div class="step-info">
+                        <h2>Keyboard Integration</h2>
+                        <div class="step-meta">
+                            <span>⏱️ 30 minutes</span>
+                            <span>⚡ Easy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-content">
+                    <div class="step-text">
+                        <p>Connect a standard USB mechanical keyboard to the Bela, or build a custom direct-matrix keyboard. Either approach gives you instant access to 26 sample triggers.</p>
+
+                        <h3>Option A: USB Keyboard (Recommended)</h3>
+                        <p>The simplest approach uses a pre-built mechanical keyboard with USB output. The Bela's USB host port recognizes it as a standard HID device.</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-filename">
+                                    <span class="code-lang">C++</span>
+                                    KeyboardHandler.cpp
+                                </span>
+                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            </div>
+                            <div class="code-content">
+                                <pre><code class="language-cpp">// KBsample - Keyboard Handler
+// Reads USB keyboard events and maps to sample triggers
+
+#include "KeyboardHandler.h"
+#include <linux/input.h>
+#include <fcntl.h>
+#include <unistd.h>
+
+KeyboardHandler::KeyboardHandler() {
+    keyStates_.fill(false);
+    prevKeyStates_.fill(false);
+}
+
+KeyboardHandler::~KeyboardHandler() {
+    if (fd_ >= 0) close(fd_);
+}
+
+bool KeyboardHandler::init(const char* devicePath) {
+    fd_ = open(devicePath, O_RDONLY | O_NONBLOCK);
+    if (fd_ < 0) {
+        printf("Failed to open keyboard: %s\n", strerror(errno));
+        return false;
+    }
+    return true;
+}
+
+void KeyboardHandler::processEvents() {
+    if (fd_ < 0) return;
+    
+    struct input_event ev;
+    ssize_t bytesRead;
+    
+    while ((bytesRead = read(fd_, &ev, sizeof(ev))) > 0) {
+        if (ev.type == EV_KEY) {
+            if (ev.code < KEY_CNT) {
+                prevKeyStates_[ev.code] = keyStates_[ev.code].load();
+                keyStates_[ev.code].store(ev.value != 0);
+                
+                // Notify callback
+                if (keyCallback_ && (ev.value == 1 || ev.value == 0)) {
+                    keyCallback_(ev.code, ev.value != 0);
+                }
+            }
+        }
+    }
+}
+
+int KeyboardHandler::letterToSlot(char letter) {
+    char upper = toupper(letter);
+    if (upper >= 'A' && upper <= 'Z') {
+        return upper - 'A';
+    }
+    return -1;
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <h3>Key Mapping Reference</h3>
+                        <div class="wiring-diagram">
+                            <h4 style="margin-bottom: 1rem; color: var(--accent-primary);">⌨️ Sample Slot Mapping</h4>
+                            <svg class="wiring-svg" viewBox="0 0 800 200">
+                                <!-- Background -->
+                                <rect x="0" y="0" width="800" height="200" fill="#12121a"/>
+                                
+                                <!-- Row 1 -->
+                                <g class="component">
+                                    <text x="400" y="30" text-anchor="middle" fill="#a0a0b0" font-size="12">A - Z (Sample Slots)</text>
+                                </g>
+                                
+                                <!-- Keys A-L -->
+                                <g>
+                                    <rect x="80" y="50" width="40" height="40" rx="6" fill="#1a1a24" stroke="#00d4ff" stroke-width="2"/>
+                                    <text x="100" y="77" text-anchor="middle" fill="#00d4ff" font-size="16" font-weight="bold">A</text>
+                                    <text x="100" y="100" text-anchor="middle" fill="#606070" font-size="8">Slot 0</text>
+                                </g>
+                                <g>
+                                    <rect x="130" y="50" width="40" height="40" rx="6" fill="#1a1a24" stroke="#2a2a3a"/>
+                                    <text x="150" y="77" text-anchor="middle" fill="#a0a0b0" font-size="16" font-weight="bold">B</text>
+                                    <text x="150" y="100" text-anchor="middle" fill="#606070" font-size="8">Slot 1</text>
+                                </g>
+                                <g>
+                                    <rect x="180" y="50" width="40" height="40" rx="6" fill="#1a1a24" stroke="#00d4ff" stroke-width="2"/>
+                                    <text x="200" y="77" text-anchor="middle" fill="#00d4ff" font-size="16" font-weight="bold">C</text>
+                                    <text x="200" y="100" text-anchor="middle" fill="#606070" font-size="8">Slot 2</text>
+                                </g>
+                                <g>
+                                    <rect x="230" y="50" width="40" height="40" rx="6" fill="#1a1a24" stroke="#2a2a3a"/>
+                                    <text x="250" y="77" text-anchor="middle" fill="#a0a0b0" font-size="16" font-weight="bold">D</text>
+                                    <text x="250" y="100" text-anchor="middle" fill="#606070" font-size="8">Slot 3</text>
+                                </g>
+                                <g>
+                                    <rect x="280" y="50" width="40" height="40" rx="6" fill="#1a1a24" stroke="#00d4ff" stroke-width="2"/>
+                                    <text x="300" y="77" text-anchor="middle" fill="#00d4ff" font-size="16" font-weight="bold">E</text>
+                                    <text x="300" y="100" text-anchor="middle" fill="#606070" font-size="8">Slot 4</text>
+                                </g>
+                                <g>
+                                    <rect x="330" y="50" width="40" height="40" rx="6" fill="#1a1a24" stroke="#2a2a3a"/>
+                                    <text x="350" y="77" text-anchor="middle" fill="#a0a0b0" font-size="16" font-weight="bold">F</text>
+                                    <text x="350" y="100" text-anchor="middle" fill="#606070" font-size="8">Slot 5</text>
+                                </g>
+                                <g>
+                                    <rect x="380" y="50" width="40" height="40" rx="6" fill="#1a1a24" stroke="#00d4ff" stroke-width="2"/>
+                                    <text x="400" y="77" text-anchor="middle" fill="#00d4ff" font-size="16" font-weight="bold">G</text>
+                                    <text x="400" y="100" text-anchor="middle" fill="#606070" font-size="8">Slot 6</text>
+                                </g>
+                                <g>
+                                    <rect x="430" y="50" width="40" height="40" rx="6" fill="#1a1a24" stroke="#2a2a3a"/>
+                                    <text x="450" y="77" text-anchor="middle" fill="#a0a0b0" font-size="16" font-weight="bold">H</text>
+                                    <text x="450" y="100" text-anchor="middle" fill="#606070" font-size="8">Slot 7</text>
+                                </g>
+                                <g>
+                                    <rect x="480" y="50" width="40" height="40" rx="6" fill="#1a1a24" stroke="#00d4ff" stroke-width="2"/>
+                                    <text x="500" y="77" text-anchor="middle" fill="#00d4ff" font-size="16" font-weight="bold">I</text>
+                                    <text x="500" y="100" text-anchor="middle" fill="#606070" font-size="8">Slot 8</text>
+                                </g>
+                                <g>
+                                    <rect x="530" y="50" width="40" height="40" rx="6" fill="#1a1a24" stroke="#2a2a3a"/>
+                                    <text x="550" y="77" text-anchor="middle" fill="#a0a0b0" font-size="16" font-weight="bold">J</text>
+                                    <text x="550" y="100" text-anchor="middle" fill="#606070" font-size="8">Slot 9</text>
+                                </g>
+                                <g>
+                                    <rect x="580" y="50" width="40" height="40" rx="6" fill="#1a1a24" stroke="#00d4ff" stroke-width="2"/>
+                                    <text x="600" y="77" text-anchor="middle" fill="#00d4ff" font-size="16" font-weight="bold">K</text>
+                                    <text x="600" y="100" text-anchor="middle" fill="#606070" font-size="8">Slot 10</text>
+                                </g>
+                                <g>
+                                    <rect x="630" y="50" width="40" height="40" rx="6" fill="#1a1a24" stroke="#2a2a3a"/>
+                                    <text x="650" y="77" text-anchor="middle" fill="#a0a0b0" font-size="16" font-weight="bold">L</text>
+                                    <text x="650" y="100" text-anchor="middle" fill="#606070" font-size="8">Slot 11</text>
+                                </g>
+                                
+                                <!-- Special Keys -->
+                                <g>
+                                    <rect x="80" y="120" width="60" height="40" rx="6" fill="#1a1a24" stroke="#7b61ff" stroke-width="2"/>
+                                    <text x="110" y="147" text-anchor="middle" fill="#7b61ff" font-size="14" font-weight="bold">TAB</text>
+                                    <text x="110" y="170" text-anchor="middle" fill="#606070" font-size="8">Project Mode</text>
+                                </g>
+                                <g>
+                                    <rect x="160" y="120" width="80" height="40" rx="6" fill="#1a1a24" stroke="#7b61ff" stroke-width="2"/>
+                                    <text x="200" y="147" text-anchor="middle" fill="#7b61ff" font-size="12" font-weight="bold">CAPS</text>
+                                    <text x="200" y="170" text-anchor="middle" fill="#606070" font-size="8">Scene Mode</text>
+                                </g>
+                                <g>
+                                    <rect x="260" y="120" width="100" height="40" rx="6" fill="#1a1a24" stroke="#ff61dc" stroke-width="2"/>
+                                    <text x="310" y="147" text-anchor="middle" fill="#ff61dc" font-size="12" font-weight="bold">SPACE</text>
+                                    <text x="310" y="170" text-anchor="middle" fill="#606070" font-size="8">Play/Pause</text>
+                                </g>
+                                <g>
+                                    <rect x="380" y="120" width="60" height="40" rx="6" fill="#1a1a24" stroke="#ff61dc" stroke-width="2"/>
+                                    <text x="410" y="140" text-anchor="middle" fill="#ff61dc" font-size="10" font-weight="bold">SHIFT</text>
+                                    <text x="410" y="155" text-anchor="middle" fill="#ff61dc" font-size="10" font-weight="bold">+SPACE</text>
+                                    <text x="410" y="170" text-anchor="middle" fill="#606070" font-size="8">Record</text>
+                                </g>
+                                <g>
+                                    <rect x="460" y="120" width="100" height="40" rx="6" fill="#1a1a24" stroke="#ffaa00" stroke-width="2"/>
+                                    <text x="510" y="140" text-anchor="middle" fill="#ffaa00" font-size="10">↑ ↓ ← →</text>
+                                    <text x="510" y="155" text-anchor="middle" fill="#ffaa00" font-size="10">ARROWS</text>
+                                    <text x="510" y="170" text-anchor="middle" fill="#606070" font-size="8">Navigate</text>
+                                </g>
+                                <g>
+                                    <rect x="580" y="120" width="100" height="40" rx="6" fill="#1a1a24" stroke="#ff4466" stroke-width="2"/>
+                                    <text x="630" y="147" text-anchor="middle" fill="#ff4466" font-size="12" font-weight="bold">ESC</text>
+                                    <text x="630" y="170" text-anchor="middle" fill="#606070" font-size="8">Stop All</text>
+                                </g>
+                                
+                                <!-- Function keys -->
+                                <g>
+                                    <rect x="700" y="50" width="80" height="40" rx="6" fill="#1a1a24" stroke="#2a2a3a"/>
+                                    <text x="740" y="77" text-anchor="middle" fill="#a0a0b0" font-size="12">F1-F4</text>
+                                    <text x="740" y="100" text-anchor="middle" fill="#606070" font-size="8">Mode Switch</text>
+                                </g>
+                                
+                                <!-- Number keys note -->
+                                <g>
+                                    <rect x="80" y="175" width="600" height="25" rx="4" fill="#16161f"/>
+                                    <text x="400" y="192" text-anchor="middle" fill="#606070" font-size="10">0-9 Keys: Project (TAB), Scene (CAPS), or Track selection depending on mode</text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <h3>Control Reference</h3>
+                        <table class="bom-table" style="margin-top: 1rem;">
+                            <thead>
+                                <tr>
+                                    <th>Key(s)</th>
+                                    <th>Function</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>A-Z</td><td>Trigger Sample</td><td>Instantly plays sample in slot</td></tr>
+                                <tr><td>Space</td><td>Play/Pause</td><td>Toggles sequencer playback</td></tr>
+                                <tr><td>Shift+Space</td><td>Record</td><td>Arms recording and starts playback</td></tr>
+                                <tr><td>Arrow Keys</td><td>Navigate</td><td>Move between tracks/samples</td></tr>
+                                <tr><td>Tab</td><td>Project Mode</td><td>Number keys select projects 0-9</td></tr>
+                                <tr><td>Caps Lock</td><td>Scene Mode</td><td>Number keys select scenes 0-9</td></tr>
+                                <tr><td>F1</td><td>Sample Edit</td><td>Enter sample editing mode</td></tr>
+                                <tr><td>F2</td><td>Sequencer</td><td>Enter step sequencer mode</td></tr>
+                                <tr><td>F3</td><td>Mixer</td><td>Enter mixer view</td></tr>
+                                <tr><td>F4</td><td>Settings</td><td>Enter settings menu</td></tr>
+                                <tr><td>Escape</td><td>Stop</td><td>Stop all playback, return to performance</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 6: Software -->
+            <div class="tutorial-step" id="step6">
+                <div class="step-header">
+                    <div class="step-number-large">6</div>
+                    <div class="step-info">
+                        <h2>Software Setup</h2>
+                        <div class="step-meta">
+                            <span>⏱️ 45 minutes</span>
+                            <span>💻 Software</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-content">
+                    <div class="step-text">
+                        <p>The KBsample software runs on Bela and provides all the sampler, sequencer, and MIDI functionality. This section covers installing the software and configuring your Bela board.</p>
+
+                        <h3>Prerequisites</h3>
+                        <ul>
+                            <li>Bela Mini + BeagleBone Black (or Bela BeagleBone AI)</li>
+                            <li>16GB microSD card with Bela image</li>
+                            <li>Computer on the same network</li>
+                        </ul>
+
+                        <h3>Step 1: Flash the Bela Image</h3>
+                        <p>Download the latest Bela image from belao.io and flash it to your microSD card using Balena Etcher or dd.</p>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-filename">
+                                    <span class="code-lang">BASH</span>
+                                    terminal_commands.sh
+                                </span>
+                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            </div>
+                            <div class="code-content">
+                                <pre><code class="language-bash"># Download Bela image (get latest from bela.io)
+wget https://github.com/BelaPlatform/Bela-private/releases/download/v1.0/bela-image.tar.xz
+
+# Flash to SD card (replace /dev/sdX with your card reader)
+sudo dd if=bela-image.tar.xz of=/dev/sdX bs=4M status=progress
+sync
+
+# Or use Balena Etcher (GUI) - easier for beginners</code></pre>
+                            </div>
+                        </div>
+
+                        <h3>Step 2: Clone the KBsample Repository</h3>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-filename">
+                                    <span class="code-lang">BASH</span>
+                                    install.sh
+                                </span>
+                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            </div>
+                            <div class="code-content">
+                                <pre><code class="language-bash"># SSH into Bela (password: temppwd)
+ssh root@192.168.7.2  # Direct USB connection
+# OR
+ssh root@bela.local   # Network connection
+
+# Clone the KBsample repository
+git clone https://github.com/kbsample/kbsample.git
+cd kbsample
+
+# Run the installation script
+chmod +x install.sh
+./install.sh</code></pre>
+                            </div>
+                        </div>
+
+                        <h3>Step 3: Configure Audio Settings</h3>
+
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="code-filename">
+                                    <span class="code-lang">C++</span>
+                                    AudioEngine.h
+                                </span>
+                                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                            </div>
+                            <div class="code-content">
+                                <pre><code class="language-cpp">// KBsample - Core Types and Constants
+
+#ifndef TYPES_H
+#define TYPES_H
+
+#include <cstdint>
+#include <array>
+#include <vector>
+#include <string>
+#include <atomic>
+
+//==============================================================================
+// Constants
+//==============================================================================
+
+constexpr int NUM_TRACKS        = 6;
+constexpr int NUM_SAMPLE_SLOTS = 26;    // A-Z
+constexpr int NUM_STEPS         = 16;
+constexpr int NUM_SCENES        = 10;
+constexpr int NUM_PROJECTS      = 10;
+constexpr int SAMPLE_RATE       = 44100;
+constexpr int MAX_SAMPLE_LENGTH = SAMPLE_RATE * 10; // 10 seconds max
+
+//==============================================================================
+// Enums
+//==============================================================================
+
+enum class Mode {
+    Performance,
+    ProjectSelect,
+    SceneSelect,
+    TrackSelect,
+    SampleEdit,
+    Sequencer,
+    Mixer,
+    Settings
+};
+
+enum class PlayState {
+    Stopped,
+    Playing,
+    Recording
+};
+
+enum class SyncSource {
+    Internal,
+    Midi,
+    SyncIn
+};
+
+//==============================================================================
+// Sample
+//==============================================================================
+
+struct Sample {
+    std::string name;
+    std::vector<float> audio;       // Interleaved stereo
+    int sampleRate = SAMPLE_RATE;
+    int length = 0;
+    int loopStart = 0;
+    int loopEnd = 0;
+    bool loop = false;
+    
+    // Playback parameters
+    float startPoint = 0.0f;
+    float endPoint = 1.0f;
+    float pitch = 0.0f;             // Semitones
+    float velocity = 1.0f;
+    float pan = 0.0f;                // -1.0 to 1.0
+    
+    bool empty() const { return audio.empty(); }
+    void clear() { audio.clear(); name.clear(); length = 0; }
+};
+
+//==============================================================================
+// Sequencer Step
+//==============================================================================
+
+struct SequencerStep {
+    int sampleSlot = -1;             // 0-25 (A-Z), -1 = empty
+    bool active = false;
+    uint8_t velocity = 127;
+    float probability = 1.0f;        // 0.0 - 1.0
+    uint8_t microTiming = 0;          // -64 to +63 (1/64th steps)
+    uint16_t noteLength = 1000;      // In samples
+};
+
+//==============================================================================
+// Pattern
+//==============================================================================
+
+struct Pattern {
+    std::array<SequencerStep, NUM_STEPS> steps;
+    int length = NUM_STEPS;
+    int swing = 0;                    // 0-100%
+};
+
+//==============================================================================
+// Track
+//==============================================================================
+
+struct Track {
+    std::array<Pattern, 4> patterns;     // 4 patterns per track
+    int currentPattern = 0;
+    float volume = 0.8f;
+    float pan = 0.0f;
+    bool muted = false;
+    bool solo = false;
+};
+
+//==============================================================================
+// Project
+//==============================================================================
+
+struct Project {
+    std::string name;
+    std::array<Scene, NUM_SCENES> scenes;
+    int currentScene = 0;
+    float bpm = 120.0f;
+    float swing = 0.0f;
+    SyncSource syncSource = SyncSource::Internal;
+    int midiChannel = 1;
+};
+
+#endif // TYPES_H</code></pre>
+                            </div>
+                        </div>
+
+                        <h3>Step 4: Connect and Test</h3>
+                        <ol>
+                            <li>Power up the Bela with the SD card inserted</li>
+                            <li>Wait 30 seconds for boot</li>
+                            <li>Connect to Bela IDE: http://bela.local</li>
+                            <li>Open the KBsample project</li>
+                            <li>Click "Run" to start the sampler</li>
+                            <li>Press letter keys on your USB keyboard to trigger samples</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 7: Final Assembly -->
+            <div class="tutorial-step" id="step7">
+                <div class="step-header">
+                    <div class="step-number-large">7</div>
+                    <div class="step-info">
+                        <h2>Final Assembly</h2>
+                        <div class="step-meta">
+                            <span>⏱️ 90 minutes</span>
+                            <span>🔨 Hands-on</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-content">
+                    <div class="step-text">
+                        <p>Mount all components in your enclosure, connect everything together, and do a final test to make sure everything works.</p>
+
+                        <h3>Assembly Order</h3>
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">1. Install power supply components</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">2. Mount Bela board and Gem I/O</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">3. Install audio buffer boards</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">4. Wire audio outputs to jacks</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">5. Install MIDI interface</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">6. Mount panel connectors</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">7. Connect keyboard</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">8. Mount OLED display</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">9. Final wiring and cable management</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-checkbox" onclick="this.classList.toggle('checked'); this.nextElementSibling.classList.toggle('done');"></div>
+                                <span class="checklist-text">10. Test all functions</span>
+                            </div>
+                        </div>
+
+                        <h3>Wiring Checklist</h3>
+                        <p>Double-check these connections before powering on:</p>
+                        <ul>
+                            <li>Power: 12V → Barrel Jack → Diode → Fuse → Buck Converters</li>
+                            <li>5V Rail: Buck Converter → Bela power input</li>
+                            <li>3.3V Rail: Buck Converter → OLED VCC, pull-up resistors</li>
+                            <li>Audio: Bela DAC0-3 → Audio Buffers → 3.5mm Jacks</li>
+                            <li>MIDI: Bela GPIO4 → 220Ω → DIN Pin 4 (MIDI Out)</li>
+                            <li>MIDI: DIN Pin 4 → 220Ω → 6N138 → Bela GPIO5 (MIDI In)</li>
+                            <li>Display: Bela GPIO15/16 → OLED SCL/SDA</li>
+                            <li>USB: Bela USB-A → Keyboard</li>
+                        </ul>
+
+                        <h3>First Power-On Test</h3>
+                        <ol>
+                            <li>Set multimeter to DC voltage</li>
+                            <li>Verify 12V at input</li>
+                            <li>Verify 5V rail (should be 4.95-5.05V)</li>
+                            <li>Verify 3.3V rail (should be 3.25-3.35V)</li>
+                            <li>If all voltages correct, connect Bela</li>
+                            <li>Bela LEDs should blink, then steady green</li>
+                            <li>Check Bela IDE connection</li>
+                        </ol>
+
+                        <h3>Congratulations!</h3>
+                        <p>You've built your own KBsample! Start exploring:</p>
+                        <ul>
+                            <li>Press A-Z to trigger different samples</li>
+                            <li>Press Space to start the sequencer</li>
+                            <li>Use arrows to navigate tracks and samples</li>
+                            <li>Connect MIDI controllers for external control</li>
+                            <li>Sync with other gear using the sync I/O</li>
+                        </ul>
+                    </div>
+
+                    <div class="step-image">
+                        <div class="step-image-placeholder" style="background: linear-gradient(135deg, #0a0a0f, #1a1a24); border-color: var(--accent-primary);">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+                            <span style="color: var(--accent-primary); font-size: 1.2rem;">KBsample Complete!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Downloads Section -->
+    <section class="section" id="downloads">
+        <div class="section-header">
+            <span class="section-label">Downloads</span>
+            <h2 class="section-title">Get All the Files</h2>
+            <p class="section-subtitle">Everything you need to build, customize, and extend your KBsample</p>
+        </div>
+
+        <div class="downloads-grid">
+            <div class="download-card">
+                <div class="download-icon">💻</div>
+                <h3 class="download-title">Source Code</h3>
+                <p class="download-desc">Complete C++ source code for the sampler, sequencer, mixer, and all handlers</p>
+                <div class="download-meta">
+                    <span class="download-size">~2.5 MB</span>
+                    <a href="https://github.com/kbsample/kbsample/archive/refs/heads/main.zip" class="download-btn">Download</a>
+                </div>
+            </div>
+
+            <div class="download-card">
+                <div class="download-icon">📄</div>
+                <h3 class="download-title">Documentation</h3>
+                <p class="download-desc">Full API documentation, schematic PDFs, and reference materials</p>
+                <div class="download-meta">
+                    <span class="download-size">~5 MB</span>
+                    <a href="#" class="download-btn">Download</a>
+                </div>
+            </div>
+
+            <div class="download-card">
+                <div class="download-icon">🖨️</div>
+                <h3 class="download-title">3D Prints</h3>
+                <p class="download-desc">OpenSCAD source files for all 3D printable components</p>
+                <div class="download-meta">
+                    <span class="download-size">~1 MB</span>
+                    <a href="openscad_parts.zip" class="download-btn">Download</a>
+                </div>
+            </div>
+
+            <div class="download-card">
+                <div class="download-icon">⚡</div>
+                <h3 class="download-title">Schematics</h3>
+                <p class="download-desc">Kicad project with full schematics for power supply and audio boards</p>
+                <div class="download-meta">
+                    <span class="download-size">~3 MB</span>
+                    <a href="kbsample_schematics.zip" class="download-btn">Download</a>
+                </div>
+            </div>
+
+            <div class="download-card">
+                <div class="download-icon">🔧</div>
+                <h3 class="download-title">PCB Gerbers</h3>
+                <p class="download-desc">Ready-to-manufacture Gerber files for custom PCBs</p>
+                <div class="download-meta">
+                    <span class="download-size">~500 KB</span>
+                    <a href="kbsample_gerbers.zip" class="download-btn">Download</a>
+                </div>
+            </div>
+
+            <div class="download-card">
+                <div class="download-icon">🎵</div>
+                <h3 class="download-title">Sample Pack</h3>
+                <p class="download-desc">Starter kit with 26 drum samples ready to load</p>
+                <div class="download-meta">
+                    <span class="download-size">~25 MB</span>
+                    <a href="kbsample_samples.zip" class="download-btn">Download</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GitHub Section -->
+    <section class="section">
+        <div class="github-section">
+            <h2>Open Source on GitHub</h2>
+            <p>KBsample is fully open source under the MIT license. Fork it, modify it, build upon it!</p>
+            
+            <div class="github-stats">
+                <div class="github-stat">
+                    <div class="github-stat-value">2.4k</div>
+                    <div class="github-stat-label">Stars</div>
+                </div>
+                <div class="github-stat">
+                    <div class="github-stat-value">380</div>
+                    <div class="github-stat-label">Forks</div>
+                </div>
+                <div class="github-stat">
+                    <div class="github-stat-value">1.2k</div>
+                    <div class="github-stat-label">Commits</div>
+                </div>
+                <div class="github-stat">
+                    <div class="github-stat-value">MIT</div>
+                    <div class="github-stat-label">License</div>
+                </div>
+            </div>
+
+            <div class="github-badges">
+                <span class="github-badge">C++17</span>
+                <span class="github-badge">Bela Platform</span>
+                <span class="github-badge">Real-Time Audio</span>
+                <span class="github-badge">DIY Hardware</span>
+                <span class="github-badge">Open Source</span>
+            </div>
+
+            <div class="hero-buttons" style="justify-content: center;">
+                <a href="https://github.com/kbsample/kbsample" class="btn btn-primary" target="_blank">
+                    <span>⭐</span> Star on GitHub
+                </a>
+                <a href="https://github.com/kbsample/kbsample/fork" class="btn btn-secondary" target="_blank">
+                    <span>🍴</span> Fork Project
+                </a>
+                <a href="https://github.com/kbsample/kbsample/issues" class="btn btn-secondary" target="_blank">
+                    <span>🐛</span> Report Issues
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="#" class="nav-logo">
+                    <div class="nav-logo-icon">⌨</div>
+                    <span>KBsample</span>
+                </a>
+                <p>A DIY hardware sampler and groovebox built on the Bela platform. Open source, community driven.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Project</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#specs">Specifications</a></li>
+                    <li><a href="#bom">Bill of Materials</a></li>
+                    <li><a href="https://github.com/kbsample/kbsample" target="_blank">GitHub</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Tutorial</h4>
+                <ul>
+                    <li><a href="#tutorial">Build Guide</a></li>
+                    <li><a href="#downloads">Downloads</a></li>
+                    <li><a href="#">API Docs</a></li>
+                    <li><a href="#">Schematics</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Community</h4>
+                <ul>
+                    <li><a href="#">Discord</a></li>
+                    <li><a href="#">Forum</a></li>
+                    <li><a href="#">Showcase</a></li>
+                    <li><a href="#">Contributing</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2024 KBsample Project. MIT License.</span>
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="https://github.com/kbsample/kbsample" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/live-demo.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="js/hardware-3d.js"></script>
+</body>
+</html>
