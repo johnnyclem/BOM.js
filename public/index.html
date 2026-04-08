@@ -156,7 +156,7 @@
         <div class="section-header">
             <span class="section-label">Interactive Hardware View</span>
             <h2 class="section-title">Explore the Build</h2>
-            <p class="section-subtitle">Click, drag, and explore every component in 3D. Based on actual OpenSCAD design files.</p>
+            <p class="section-subtitle">Click, drag, and explore every component in 3D. Custom enclosure designs meet off-the-shelf mechanical keyboard parts.</p>
         </div>
 
         <div class="hardware-3d-wrapper">
@@ -195,6 +195,7 @@
                 <button class="hw3d-info-close" onclick="hardware3DCloseInfo()">&times;</button>
                 <div class="hw3d-info-icon" id="hw3dInfoIcon">&#x2699;</div>
                 <h3 class="hw3d-info-title" id="hw3dInfoTitle">Select a Component</h3>
+                <span class="hw3d-source-badge" id="hw3dInfoSource" style="display:none;"></span>
                 <p class="hw3d-info-desc" id="hw3dInfoDesc">Click on any part in the 3D view to see its specifications and details.</p>
                 <div class="hw3d-info-specs" id="hw3dInfoSpecs"></div>
             </div>
@@ -204,14 +205,15 @@
                 <div class="hw3d-legend-item"><span class="hw3d-legend-swatch" style="background: #1a5c1a;"></span> PCBs</div>
                 <div class="hw3d-legend-item"><span class="hw3d-legend-swatch" style="background: #c0c0c0;"></span> Connectors</div>
                 <div class="hw3d-legend-item"><span class="hw3d-legend-swatch" style="background: #b08030;"></span> Hardware</div>
+                <div class="hw3d-legend-item"><span class="hw3d-legend-swatch" style="background: #00d4ff;"></span> Keyboard</div>
             </div>
         </div>
 
         <div class="hw3d-feature-callouts">
             <div class="hw3d-callout">
                 <div class="hw3d-callout-icon">&#x1F4D0;</div>
-                <h4>From OpenSCAD</h4>
-                <p>Every dimension matches the actual parametric CAD designs</p>
+                <h4>Custom + Off-the-shelf</h4>
+                <p>Parametric CAD enclosure paired with Cherry MX keyboard components</p>
             </div>
             <div class="hw3d-callout">
                 <div class="hw3d-callout-icon">&#x1F5B1;</div>

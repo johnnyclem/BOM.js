@@ -19,6 +19,49 @@
     var containerEl = null;
     var initialized = false;
 
+    // 60% ANSI keyboard layout: each row is an array of key widths in units (1u = 19.05mm)
+    var KB_LAYOUT = [
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2],           // Row 0: Esc, 1-=, Backspace
+        [1.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5],       // Row 1: Tab, Q-\
+        [1.75, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.25],         // Row 2: Caps, A-Enter
+        [2.25, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2.75],            // Row 3: LShift, Z-RShift
+        [1.25, 1.25, 1.25, 6.25, 1.25, 1.25, 1.25, 1.25]       // Row 4: Ctrl-Ctrl
+    ];
+    var KB_UNIT = 19.05; // mm per unit
+    var KB_ROW_HEIGHT = 19.05; // mm between row centers
+    // Trigger key indices: Q,W,E,R (row1 idx 1-4), A,S,D,F (row2 idx 1-4), Z,X,C,V (row3 idx 1-4)
+    var KB_TRIGGER_KEYS = [
+        {row: 1, col: 1}, {row: 1, col: 2}, {row: 1, col: 3}, {row: 1, col: 4},
+        {row: 2, col: 1}, {row: 2, col: 2}, {row: 2, col: 3}, {row: 2, col: 4},
+        {row: 3, col: 1}, {row: 3, col: 2}, {row: 3, col: 3}, {row: 3, col: 4}
+    ];
+
+    function isTriggerKey(row, col) {
+        for (var i = 0; i < KB_TRIGGER_KEYS.length; i++) {
+            if (KB_TRIGGER_KEYS[i].row === row && KB_TRIGGER_KEYS[i].col === col) return true;
+        }
+        return false;
+    }
+
+    // Compute key center positions relative to plate center
+    function getKeyPositions() {
+        var positions = [];
+        var totalWidth = 15 * KB_UNIT; // 15u total per row
+        var totalHeight = 5 * KB_ROW_HEIGHT;
+        for (var r = 0; r < KB_LAYOUT.length; r++) {
+            var row = KB_LAYOUT[r];
+            var x = 0;
+            for (var c = 0; c < row.length; c++) {
+                var w = row[c];
+                var cx = (x + w / 2) * KB_UNIT - totalWidth / 2;
+                var cz = (r + 0.5) * KB_ROW_HEIGHT - totalHeight / 2;
+                positions.push({ x: cx, z: cz, width: w, row: r, col: c, trigger: isTriggerKey(r, c) });
+                x += w;
+            }
+        }
+        return positions;
+    }
+
     // Component definitions with real dimensions from SCAD files
     var COMPONENT_DEFS = [
         {
@@ -26,6 +69,7 @@
             desc: 'CNC machined aluminum base plate with mounting holes, ventilation slots, and panel cutouts. Houses all internal components.',
             icon: '\u2B1C',
             color: 0x2a2a3a,
+            source: 'Custom Design',
             specs: { Dimensions: '300 x 220 x 15mm', Material: 'Aluminum 6061', 'Corner Radius': '8mm', 'Mounting Holes': '4x M3' },
             assembled: [0, 0, 0],
             exploded: [0, -1.8, 0],
@@ -52,9 +96,10 @@
             desc: 'Aluminum frame that secures the keyboard plate and provides structural rigidity. Rounded corners for ergonomic handling.',
             icon: '\u25A3',
             color: 0x3a3a4a,
+            source: 'Custom Design',
             specs: { Dimensions: '300 x 220 x 12mm', Material: 'Aluminum', 'Cutout': '260 x 180mm', Type: 'Frame' },
             assembled: [0, 0.42, 0],
-            exploded: [0, 2.8, 0],
+            exploded: [0, 4.0, 0],
             create: function() {
                 var outer = new THREE.Shape();
                 var w = 300*S, h = 220*S, r = 8*S;
@@ -90,6 +135,7 @@
             desc: '4mm aluminum plate with Cherry MX compatible switch cutouts. Standard 60% layout with 19.05mm key spacing.',
             icon: '\u2328',
             color: 0x5a5a6a,
+            source: 'Custom Design',
             specs: { Dimensions: '260 x 100 x 4mm', 'Switch Cutout': '14 x 14mm', 'Key Spacing': '19.05mm', Material: 'Aluminum' },
             assembled: [0, 0.35, 0],
             exploded: [0, 2.0, 0],
@@ -99,10 +145,98 @@
             }
         },
         {
+            name: 'Cherry MX Switches',
+            desc: '61 Cherry MX Brown tactile switches. 2mm actuation, 45g force. Mounted in the keyboard plate at 19.05mm spacing.',
+            icon: '\u2B1B',
+            color: 0x8B4513,
+            source: 'Off-the-shelf',
+            specs: { Count: '61 switches', Type: 'Cherry MX Brown (MX1A-1NNN)', Actuation: '2mm / 45g', Spacing: '19.05mm' },
+            assembled: [0, 0.39, 0],
+            exploded: [0, 2.5, 0],
+            create: function() {
+                var group = new THREE.Group();
+                var keys = getKeyPositions();
+                var switchGeo = new THREE.BoxGeometry(14*S, 11*S, 14*S);
+                var stemGeo = new THREE.CylinderGeometry(1.5*S, 1.5*S, 4*S, 8);
+                var switchMat = new THREE.MeshStandardMaterial({ color: 0x8B4513, roughness: 0.7, metalness: 0.2 });
+                var stemMat = new THREE.MeshStandardMaterial({ color: 0x6B3410, roughness: 0.5, metalness: 0.3 });
+                for (var i = 0; i < keys.length; i++) {
+                    var sw = new THREE.Mesh(switchGeo, switchMat);
+                    sw.position.set(keys[i].x * S, 0, keys[i].z * S);
+                    sw.castShadow = true;
+                    group.add(sw);
+                    var stem = new THREE.Mesh(stemGeo, stemMat);
+                    stem.position.set(keys[i].x * S, 7.5*S, keys[i].z * S);
+                    group.add(stem);
+                }
+                return group;
+            }
+        },
+        {
+            name: 'DSA Keycaps',
+            desc: '61 blank DSA profile keycaps. Uniform height across all rows. 12 trigger keys (Q-R, A-F, Z-V) highlighted for sample performance.',
+            icon: '\u2B1C',
+            color: 0x3a3a4a,
+            source: 'Off-the-shelf',
+            specs: { Count: '61 keycaps', Profile: 'DSA (uniform)', Material: 'PBT plastic', 'Trigger Keys': '12 highlighted (Q-R, A-F, Z-V)' },
+            assembled: [0, 0.46, 0],
+            exploded: [0, 3.2, 0],
+            create: function() {
+                var group = new THREE.Group();
+                var keys = getKeyPositions();
+                var capMat = new THREE.MeshStandardMaterial({ color: 0x3a3a4a, roughness: 0.5, metalness: 0.3 });
+                var triggerMat = new THREE.MeshStandardMaterial({ color: 0x00d4ff, roughness: 0.3, metalness: 0.4, emissive: 0x00d4ff, emissiveIntensity: 0.15 });
+                triggerMat.userData.custom = true;
+                for (var i = 0; i < keys.length; i++) {
+                    var k = keys[i];
+                    var capW = (k.width * KB_UNIT - 1) * S; // 1mm gap between keycaps
+                    var capH = 8 * S;
+                    var capD = (KB_ROW_HEIGHT - 1) * S;
+                    var capGeo = new THREE.BoxGeometry(capW, capH, capD);
+                    var mat = k.trigger ? triggerMat : capMat;
+                    var cap = new THREE.Mesh(capGeo, mat);
+                    cap.position.set(k.x * S, 0, k.z * S);
+                    cap.castShadow = true;
+                    group.add(cap);
+                }
+                return group;
+            }
+        },
+        {
+            name: 'Keyboard Controller',
+            desc: 'Pro Micro ATmega32U4 with 74HC595/74HC165 shift registers. Scans the 61-key matrix over USB HID.',
+            icon: '\u2699',
+            color: 0x2a6a1a,
+            source: 'Off-the-shelf',
+            specs: { MCU: 'ATmega32U4 (Pro Micro)', 'Shift Registers': '74HC595 + 74HC165', Interface: 'USB HID', Matrix: '61-key NKRO' },
+            assembled: [0, 0.25, 0.3],
+            exploded: [0, 1.2, 1.2],
+            create: function() {
+                var group = new THREE.Group();
+                // Pro Micro PCB
+                var pcb = new THREE.Mesh(new THREE.BoxGeometry(33*S, 2*S, 18*S));
+                group.add(pcb);
+                // USB Micro port
+                var usb = new THREE.Mesh(new THREE.BoxGeometry(8*S, 3*S, 6*S), new THREE.MeshStandardMaterial({ color: 0x888888, metalness: 0.8, roughness: 0.3 }));
+                usb.position.set(15*S, 1.5*S, 0);
+                group.add(usb);
+                // 74HC595 chip
+                var chip1 = new THREE.Mesh(new THREE.BoxGeometry(10*S, 1.5*S, 5*S), new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.3, roughness: 0.7 }));
+                chip1.position.set(-5*S, 1.5*S, 5*S);
+                group.add(chip1);
+                // 74HC165 chip
+                var chip2 = new THREE.Mesh(new THREE.BoxGeometry(10*S, 1.5*S, 5*S), new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.3, roughness: 0.7 }));
+                chip2.position.set(-5*S, 1.5*S, -5*S);
+                group.add(chip2);
+                return group;
+            }
+        },
+        {
             name: 'Bela Mini',
             desc: 'ARM-based real-time audio processor. Sub-millisecond latency, 44.1kHz sample rate. The brain of KBsample.',
             icon: '\u2699',
             color: 0x1a5c1a,
+            source: 'Off-the-shelf',
             specs: { Dimensions: '55 x 35mm', Processor: 'ARM Cortex-A8', 'Sample Rate': '44.1 kHz', Latency: '< 1ms' },
             assembled: [-0.5, 0.15, 0.2],
             exploded: [-1.8, 0.6, 0.8],
@@ -126,6 +260,7 @@
             desc: 'Expansion board providing 16 analog channels (8 in, 8 out). Connected via 34-pin ribbon cable.',
             icon: '\u26A1',
             color: 0x1a3a6a,
+            source: 'Off-the-shelf',
             specs: { Dimensions: '65 x 45mm', 'Analog Channels': '16 (8 in / 8 out)', Connection: '34-pin ribbon', Type: 'I/O Expansion' },
             assembled: [0.4, 0.15, 0.2],
             exploded: [1.8, 0.6, 0.8],
@@ -145,6 +280,7 @@
             desc: '128x64 pixel I2C OLED display. Shows track info, waveforms, BPM, and scene data. 0.96 inch diagonal.',
             icon: '\u25FB',
             color: 0x111111,
+            source: 'Off-the-shelf',
             specs: { Resolution: '128 x 64 px', Size: '0.96"', Interface: 'I2C', Address: '0x3C' },
             assembled: [0, 0.38, -0.85],
             exploded: [0, 1.4, -1.8],
@@ -163,6 +299,7 @@
             desc: 'Six 3.5mm stereo output jacks. OPA2134 buffered, -10dBV nominal, +6dBV max. Individual track routing.',
             icon: '\u266B',
             color: 0xc0c0c0,
+            source: 'Custom Design',
             specs: { Count: '6 stereo', Type: '3.5mm TRS', 'Op-Amp': 'OPA2134', 'Output Level': '-10dBV nom' },
             assembled: [0.3, 0.22, -1.05],
             exploded: [0.5, 0.4, -2.4],
@@ -188,6 +325,7 @@
             desc: 'Two 3.5mm stereo input jacks. 10k ohm impedance, OPA2134 buffered for external sampling.',
             icon: '\u266A',
             color: 0xa0a0a0,
+            source: 'Custom Design',
             specs: { Count: '2 stereo', Type: '3.5mm TRS', Impedance: '10k\u03A9', 'Op-Amp': 'OPA2134' },
             assembled: [-0.7, 0.22, -1.05],
             exploded: [-1.2, 0.4, -2.4],
@@ -213,6 +351,7 @@
             desc: '5-pin DIN MIDI In/Out/Thru. 6N138 opto-isolated input. Standard MIDI protocol.',
             icon: '\u2389',
             color: 0x333333,
+            source: 'Custom Design',
             specs: { Count: '3 (In/Out/Thru)', Type: '5-pin DIN', Isolation: '6N138 opto', Protocol: 'Standard MIDI' },
             assembled: [-0.2, 0.22, 1.05],
             exploded: [-0.3, 0.4, 2.4],
@@ -246,6 +385,7 @@
             desc: '3.5mm TRS sync jacks. Pocket Operator compatible. 24 PPQN clock, 5V TTL.',
             icon: '\u21C4',
             color: 0xb0b0b0,
+            source: 'Custom Design',
             specs: { Count: '2 (In/Out)', Type: '3.5mm TRS', Clock: '24 PPQN', Signal: '5V TTL' },
             assembled: [0.9, 0.22, 1.05],
             exploded: [1.5, 0.4, 2.4],
@@ -267,6 +407,7 @@
             desc: '2.1mm barrel jack. 12V DC input with 1N5819 reverse polarity protection and 2A fuse.',
             icon: '\u26A1',
             color: 0x333333,
+            source: 'Custom Design',
             specs: { Type: '2.1 x 5.5mm barrel', Input: '12V DC', Protection: '1N5819 Schottky', Fuse: '2A slow-blow' },
             assembled: [1.2, 0.22, 1.05],
             exploded: [2.2, 0.4, 2.0],
@@ -287,6 +428,7 @@
             desc: '40mm aluminum knobs for parameter control. Endless rotation encoders.',
             icon: '\u2B58',
             color: 0x222222,
+            source: 'Custom Design',
             specs: { Diameter: '40mm', Height: '25mm', Type: 'Endless encoder', Material: 'Aluminum' },
             assembled: [-1.0, 0.42, -0.5],
             exploded: [-2.2, 1.6, -1.0],
@@ -315,6 +457,7 @@
             desc: 'MP1584 (12V to 5V) and LM2596 (12V to 3.3V) buck converters with filtering capacitors.',
             icon: '\u2393',
             color: 0x1a4a1a,
+            source: 'Off-the-shelf',
             specs: { 'Regulator 1': 'MP1584 (5V @ 3A)', 'Regulator 2': 'LM2596 (3.3V @ 2A)', 'Power Budget': '~1.5A @ 12V', Input: '12V DC' },
             assembled: [0.6, 0.15, 0.6],
             exploded: [1.8, 0.3, 1.2],
@@ -342,6 +485,7 @@
             desc: 'M3 brass hex standoffs. 10mm height. Elevate PCBs for airflow and isolation.',
             icon: '\u2B21',
             color: 0xb08030,
+            source: 'Custom Design',
             specs: { Thread: 'M3', Height: '10mm', Material: 'Brass', Count: '4 corners' },
             assembled: [0, 0.075, 0],
             exploded: [0, -0.6, 0],
@@ -518,6 +662,7 @@
             mesh.userData.specs = def.specs;
             mesh.userData.icon = def.icon;
             mesh.userData.baseColor = def.color;
+            mesh.userData.source = def.source || 'Custom Design';
 
             // Set initial position (exploded)
             var pos = mesh.userData.assembled.clone().lerp(mesh.userData.exploded, explosionAmount);
@@ -632,10 +777,19 @@
         var iconEl = document.getElementById('hw3dInfoIcon');
         var specsEl = document.getElementById('hw3dInfoSpecs');
 
+        var sourceBadgeEl = document.getElementById('hw3dInfoSource');
+
         if (panel && titleEl && descEl && specsEl) {
             titleEl.textContent = comp.userData.componentName;
             descEl.textContent = comp.userData.desc;
             iconEl.textContent = comp.userData.icon;
+
+            if (sourceBadgeEl) {
+                var isOts = comp.userData.source === 'Off-the-shelf';
+                sourceBadgeEl.textContent = comp.userData.source;
+                sourceBadgeEl.className = 'hw3d-source-badge ' + (isOts ? 'hw3d-source-ots' : 'hw3d-source-custom');
+                sourceBadgeEl.style.display = 'inline-block';
+            }
 
             var specsHtml = '';
             var specs = comp.userData.specs;
