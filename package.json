@@ -1,10 +1,28 @@
 {
-  "name": "samplit",
-  "version": "1.0.0",
-  "private": true,
-  "description": "KBsample - DIY Mechanical Keyboard Sampler/Groovebox",
+  "name": "bom-js",
+  "version": "0.1.0",
+  "description": "SwaggerUI for BOMs — Turn any bill of materials into an interactive, shoppable parts list",
+  "main": "dist/bom.js",
   "scripts": {
-    "dev": "npx serve public -l 3000",
-    "deploy": "vercel --prod"
+    "build": "node build.js",
+    "dev": "npx serve examples -l 3001"
+  },
+  "keywords": [
+    "bom",
+    "bill-of-materials",
+    "electronics",
+    "parts-list",
+    "shopping-cart",
+    "affiliate",
+    "kicad",
+    "altium",
+    "eagle",
+    "pcb"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/johnnyclem/BOM.js.git"
   }
 }
