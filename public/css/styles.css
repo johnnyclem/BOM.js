@@ -1810,6 +1810,28 @@ code, pre, .mono {
     margin-bottom: 0.5rem;
 }
 
+.hw3d-source-badge {
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.hw3d-source-custom {
+    background: rgba(123, 97, 255, 0.2);
+    color: #7b61ff;
+    border: 1px solid rgba(123, 97, 255, 0.3);
+}
+
+.hw3d-source-ots {
+    background: rgba(0, 212, 255, 0.15);
+    color: #00d4ff;
+    border: 1px solid rgba(0, 212, 255, 0.25);
+}
+
 .hw3d-info-specs {
     display: flex;
     flex-direction: column;
