@@ -73,38 +73,42 @@
                         <div class="mockup-dot red"></div>
                         <div class="mockup-dot yellow"></div>
                         <div class="mockup-dot green"></div>
+                        <button class="demo-btn" id="liveDemoBtn">&#9654; Demo</button>
                     </div>
                     <div class="mockup-content">
-                        <div class="mockup-title">KBsample <span style="color: var(--accent-primary);">●</span> LIVE</div>
+                        <div class="mockup-title">KBsample <span style="color: var(--accent-primary);">&#9679;</span> LIVE</div>
                         <div class="mockup-keys">
-                            <div class="mockup-key sample">A</div>
-                            <div class="mockup-key">B</div>
-                            <div class="mockup-key sample">C</div>
-                            <div class="mockup-key">D</div>
-                            <div class="mockup-key sample">E</div>
-                            <div class="mockup-key">F</div>
-                            <div class="mockup-key sample">G</div>
-                            <div class="mockup-key">H</div>
-                            <div class="mockup-key">I</div>
-                            <div class="mockup-key sample">J</div>
-                            <div class="mockup-key">K</div>
-                            <div class="mockup-key">L</div>
-                            <div class="mockup-key sample">M</div>
-                            <div class="mockup-key">N</div>
-                            <div class="mockup-key sample">O</div>
-                            <div class="mockup-key">P</div>
-                            <div class="mockup-key sample">Q</div>
-                            <div class="mockup-key">R</div>
-                            <div class="mockup-key sample">S</div>
-                            <div class="mockup-key">T</div>
+                            <div class="mockup-key sample" data-key="A" data-sample="kick_808.wav">A</div>
+                            <div class="mockup-key sample" data-key="B" data-sample="snare_crack.wav">B</div>
+                            <div class="mockup-key sample" data-key="C" data-sample="hihat_closed.wav">C</div>
+                            <div class="mockup-key sample" data-key="D" data-sample="hihat_open.wav">D</div>
+                            <div class="mockup-key sample" data-key="E" data-sample="clap_vinyl.wav">E</div>
+                            <div class="mockup-key sample" data-key="F" data-sample="rimshot_tight.wav">F</div>
+                            <div class="mockup-key sample" data-key="G" data-sample="tom_low.wav">G</div>
+                            <div class="mockup-key sample" data-key="H" data-sample="tom_mid.wav">H</div>
+                            <div class="mockup-key sample" data-key="I" data-sample="tom_high.wav">I</div>
+                            <div class="mockup-key sample" data-key="J" data-sample="crash_bright.wav">J</div>
+                            <div class="mockup-key sample" data-key="K" data-sample="cowbell_analog.wav">K</div>
+                            <div class="mockup-key sample" data-key="L" data-sample="shaker_16th.wav">L</div>
+                            <div class="mockup-key sample" data-key="M" data-sample="bass_deep.wav">M</div>
+                            <div class="mockup-key sample" data-key="N" data-sample="chord_minor.wav">N</div>
+                            <div class="mockup-key sample" data-key="O" data-sample="synth_hit.wav">O</div>
+                            <div class="mockup-key sample" data-key="P" data-sample="pluck_string.wav">P</div>
+                            <div class="mockup-key sample" data-key="Q" data-sample="sub_bass.wav">Q</div>
+                            <div class="mockup-key sample" data-key="R" data-sample="perc_click.wav">R</div>
+                            <div class="mockup-key sample" data-key="S" data-sample="ride_jazz.wav">S</div>
+                            <div class="mockup-key sample" data-key="T" data-sample="fx_sweep.wav">T</div>
                         </div>
                         <div class="mockup-display">
-                            <div style="color: var(--accent-success);">▶ PLAYING</div>
-                            <div>Track: 01 | Scene: 03 | BPM: 120</div>
-                            <div style="margin-top: 8px;">Selected: [K] kick_analog.wav</div>
+                            <div id="liveStatus" style="color: var(--accent-success);">&#9632; READY</div>
+                            <div id="liveInfo">Track: 01 | Scene: 01 | BPM: 120</div>
+                            <div id="liveSample" style="margin-top: 8px;">Press A-T or click keys to play</div>
                         </div>
-                        <div class="mockup-waveform"></div>
+                        <div class="mockup-waveform">
+                            <canvas id="liveWaveform"></canvas>
+                        </div>
                     </div>
+                    <div class="demo-hint">Press A-T on your keyboard or tap the keys above</div>
                 </div>
             </div>
         </div>
@@ -1949,6 +1953,7 @@ struct Project {
     </footer>
 
     <script src="js/main.js"></script>
+    <script src="js/live-demo.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
     <script src="js/hardware-3d.js"></script>
