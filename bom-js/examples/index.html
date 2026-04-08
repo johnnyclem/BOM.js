@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOM.js — Interactive Bill of Materials</title>
+  <link rel="stylesheet" href="../dist/bom.css">
+  <style>
+    /* Demo page styles (not part of the library) */
+    :root {
+      --demo-bg: #0a0a14;
+      --demo-text: #e8e8f0;
+      --demo-muted: #606078;
+      --demo-border: #2a2a3a;
+      --demo-card: #16162a;
+      --demo-accent: #00d4ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--demo-bg);
+      color: var(--demo-text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    .demo-header {
+      text-align: center;
+      padding: 3rem 2rem 2rem;
+      border-bottom: 1px solid var(--demo-border);
+    }
+    .demo-header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00d4ff 0%, #7b61ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .demo-header p {
+      color: var(--demo-muted);
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .demo-import {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    /* Drop Zone */
+    .demo-dropzone {
+      border: 2px dashed var(--demo-border);
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.3s, background 0.3s;
+      position: relative;
+    }
+    .demo-dropzone:hover, .demo-dropzone.dragover {
+      border-color: var(--demo-accent);
+      background: rgba(0, 212, 255, 0.04);
+    }
+    .demo-dropzone-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+    .demo-dropzone h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .demo-dropzone p {
+      color: var(--demo-muted);
+      font-size: 0.9rem;
+    }
+    .demo-dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .demo-formats {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .demo-format-badge {
+      padding: 0.25rem 0.6rem;
+      border: 1px solid var(--demo-border);
+      border-radius: 4px;
+      font-size: 0.7rem;
+      color: var(--demo-muted);
+      font-family: monospace;
+    }
+
+    /* Alternatives row */
+    .demo-alt-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      align-items: stretch;
+    }
+    .demo-alt-row > div {
+      flex: 1;
+    }
+
+    /* URL Input */
+    .demo-url-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .demo-url-group label {
+      font-size: 0.8rem;
+      color: var(--demo-muted);
+      font-weight: 500;
+    }
+    .demo-url-input {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .demo-url-input input {
+      flex: 1;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid var(--demo-border);
+      border-radius: 8px;
+      background: var(--demo-card);
+      color: var(--demo-text);
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+    .demo-url-input input::placeholder { color: var(--demo-muted); }
+    .demo-url-input input:focus { outline: none; border-color: var(--demo-accent); }
+
+    /* Paste Area */
+    .demo-paste-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .demo-paste-group label {
+      font-size: 0.8rem;
+      color: var(--demo-muted);
+      font-weight: 500;
+    }
+    .demo-paste-group textarea {
+      width: 100%;
+      height: 80px;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid var(--demo-border);
+      border-radius: 8px;
+      background: var(--demo-card);
+      color: var(--demo-text);
+      font-size: 0.8rem;
+      font-family: 'Courier New', monospace;
+      resize: vertical;
+    }
+    .demo-paste-group textarea::placeholder { color: var(--demo-muted); }
+    .demo-paste-group textarea:focus { outline: none; border-color: var(--demo-accent); }
+
+    /* Buttons */
+    .demo-btn {
+      padding: 0.6rem 1.2rem;
+      border: 1px solid var(--demo-border);
+      border-radius: 8px;
+      background: var(--demo-card);
+      color: var(--demo-text);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .demo-btn:hover {
+      border-color: var(--demo-accent);
+      background: rgba(0, 212, 255, 0.08);
+    }
+    .demo-btn-primary {
+      background: linear-gradient(135deg, #00d4ff 0%, #7b61ff 100%);
+      color: #000;
+      border: none;
+      font-weight: 600;
+    }
+    .demo-btn-primary:hover {
+      opacity: 0.9;
+      background: linear-gradient(135deg, #00d4ff 0%, #7b61ff 100%);
+    }
+
+    .demo-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Status */
+    .demo-status {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--demo-accent);
+      min-height: 1.5em;
+    }
+
+    /* BOM container */
+    .demo-bom-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+
+    /* Theme toggle */
+    .demo-theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 100;
+    }
+
+    /* Footer */
+    .demo-footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--demo-border);
+      color: var(--demo-muted);
+      font-size: 0.8rem;
+    }
+    .demo-footer a {
+      color: var(--demo-accent);
+      text-decoration: none;
+    }
+    .demo-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .demo-header h1 { font-size: 1.8rem; }
+      .demo-alt-row { flex-direction: column; }
+      .demo-import { padding: 0 1rem; }
+      .demo-bom-container { padding: 0 1rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="demo-btn demo-theme-toggle" onclick="toggleTheme()">Toggle Theme</button>
+
+  <header class="demo-header">
+    <h1>BOM.js</h1>
+    <p>Turn any bill of materials into an interactive, shoppable parts list. Drop a CSV from KiCad, Altium, Eagle, or any spreadsheet.</p>
+  </header>
+
+  <section class="demo-import">
+    <div class="demo-dropzone" id="dropzone">
+      <div class="demo-dropzone-icon">&#128196;</div>
+      <h2>Drop your BOM file here</h2>
+      <p>CSV, TSV, Excel (.xlsx), or JSON</p>
+      <div class="demo-formats">
+        <span class="demo-format-badge">.csv</span>
+        <span class="demo-format-badge">.tsv</span>
+        <span class="demo-format-badge">.xlsx</span>
+        <span class="demo-format-badge">.json</span>
+      </div>
+      <input type="file" id="fileInput" accept=".csv,.tsv,.xlsx,.xls,.json,.txt">
+    </div>
+
+    <div class="demo-alt-row">
+      <div class="demo-url-group">
+        <label>Load from URL</label>
+        <div class="demo-url-input">
+          <input type="text" id="urlInput" placeholder="https://example.com/bom.csv">
+          <button class="demo-btn" onclick="loadFromURL()">Load</button>
+        </div>
+      </div>
+      <div class="demo-paste-group">
+        <label>Paste CSV / TSV</label>
+        <textarea id="pasteInput" placeholder="Name,Qty,Price,Vendor&#10;Resistor 10k,10,0.10,Digikey&#10;..."></textarea>
+      </div>
+    </div>
+
+    <div class="demo-actions">
+      <button class="demo-btn-primary demo-btn" onclick="loadDemo()">Try with Sample BOM</button>
+      <button class="demo-btn" onclick="loadFromPaste()">Parse Pasted Text</button>
+    </div>
+
+    <div class="demo-status" id="status"></div>
+  </section>
+
+  <section class="demo-bom-container">
+    <div id="bom-container"></div>
+  </section>
+
+  <footer class="demo-footer">
+    <p>BOM.js &mdash; Open source, MIT License &mdash; <a href="https://github.com/johnnyclem/bom-js">GitHub</a></p>
+  </footer>
+
+  <script src="../dist/bom.js"></script>
+  <script>
+    var bom = null;
+    var currentTheme = 'dark';
+
+    function initBOM(items) {
+      // Destroy previous instance
+      var container = document.getElementById('bom-container');
+      container.innerHTML = '';
+
+      bom = new BOMjs({
+        el: '#bom-container',
+        items: items,
+        affiliates: {},
+        theme: currentTheme
+      });
+
+      setStatus('Loaded ' + items.length + ' components');
+      container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setStatus(msg) {
+      document.getElementById('status').textContent = msg;
+    }
+
+    // File drop
+    var dropzone = document.getElementById('dropzone');
+    var fileInput = document.getElementById('fileInput');
+
+    dropzone.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+    dropzone.addEventListener('dragleave', function() {
+      dropzone.classList.remove('dragover');
+    });
+    dropzone.addEventListener('drop', function(e) {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      var file = e.dataTransfer.files[0];
+      if (file) handleFile(file);
+    });
+    fileInput.addEventListener('change', function() {
+      if (fileInput.files[0]) handleFile(fileInput.files[0]);
+    });
+
+    function handleFile(file) {
+      setStatus('Parsing ' + file.name + '...');
+      BOMjs_Parsers.parseFile(file).then(function(items) {
+        if (items.length === 0) {
+          setStatus('No items found in file. Check that column headers match (Name, Qty, Price, etc.)');
+          return;
+        }
+        initBOM(items);
+      }).catch(function(err) {
+        setStatus('Error: ' + err.message);
+      });
+    }
+
+    // URL load
+    function loadFromURL() {
+      var url = document.getElementById('urlInput').value.trim();
+      if (!url) return;
+      setStatus('Loading from URL...');
+      fetch(url)
+        .then(function(res) { return res.text(); })
+        .then(function(text) {
+          var items;
+          try {
+            var json = JSON.parse(text);
+            items = BOMjs_Parsers.parseJSON(json);
+          } catch (e) {
+            items = BOMjs_Parsers.parseCSV(text);
+          }
+          if (items.length === 0) {
+            setStatus('No items found at that URL.');
+            return;
+          }
+          initBOM(items);
+        })
+        .catch(function(err) {
+          setStatus('Failed to load URL: ' + err.message);
+        });
+    }
+
+    // Paste
+    function loadFromPaste() {
+      var text = document.getElementById('pasteInput').value.trim();
+      if (!text) return;
+      var items = BOMjs_Parsers.parseCSV(text);
+      if (items.length === 0) {
+        setStatus('No items found in pasted text. Check column headers.');
+        return;
+      }
+      initBOM(items);
+    }
+
+    // Demo
+    function loadDemo() {
+      setStatus('Loading sample BOM...');
+      fetch('sample-bom.json')
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          initBOM(data);
+        })
+        .catch(function(err) {
+          setStatus('Error loading demo: ' + err.message);
+        });
+    }
+
+    // Theme
+    function toggleTheme() {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.body.style.background = currentTheme === 'dark' ? '#0a0a14' : '#ffffff';
+      document.body.style.color = currentTheme === 'dark' ? '#e8e8f0' : '#1a1a2e';
+      if (bom) {
+        bom.el.setAttribute('data-bomjs-theme', currentTheme);
+        bom.theme = currentTheme;
+      }
+    }
+  </script>
+</body>
+</html>

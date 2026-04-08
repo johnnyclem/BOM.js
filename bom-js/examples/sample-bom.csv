@@ -1,0 +1,94 @@
+id,name,part,qty,unitPrice,vendor,vendorLabel,url,amazonASIN,category,section
+bela-mini,Bela Mini,BELA-MINI,1,89,bela,bela.io,https://bela.io,,Core Electronics,1.1 Bela Platform
+bela-gem,Bela Gem I/O Board,BELA-GEM,1,79,bela,bela.io,https://bela.io,,Core Electronics,1.1 Bela Platform
+beaglebone,BeagleBone Black,AM3358,1,59.99,amazon,Amazon,https://www.amazon.com/dp/B00KVEIYTM,B00KVEIYTM,Core Electronics,1.1 Bela Platform
+microsd,16GB microSD Card,SF16GB,1,8.99,amazon,Amazon,https://www.amazon.com/dp/B00K5SG516,B00K5SG516,Core Electronics,1.1 Bela Platform
+psu-12v,12V 3A Power Supply (Barrel),MW3-NA,1,12.99,amazon,Amazon,https://www.amazon.com/dp/B07T79NS1Z,B07T79NS1Z,Core Electronics,1.2 Power Supply
+barrel-jack,DC Barrel Jack Panel Mount,PJ-202A,1,0.71,digikey,Digikey,https://www.digikey.com/en/products/detail/cui-devices/PJ-202A/725122,,Core Electronics,1.2 Power Supply
+fuse-holder,Fuse Holder 5x20mm,01530002Z,1,1.28,digikey,Digikey,https://www.digikey.com/en/products/detail/littelfuse-inc/01530002Z/1543623,,Core Electronics,1.2 Power Supply
+fuse-2a,Fuse 2A Slow-Blow 5x20mm,0218002.MXP,1,0.41,digikey,Digikey,https://www.digikey.com/en/products/detail/littelfuse-inc/0218002-MXP/1543515,,Core Electronics,1.2 Power Supply
+diode-1n5819,Schottky Diode 1N5819,1N5819,1,0.12,digikey,Digikey,https://www.digikey.com/en/products/detail/onsemi/1N5819/659221,,Core Electronics,1.2 Power Supply
+buck-5v,Buck Converter 5V/3A (MP1584),LLM2596,1,6.99,amazon,Amazon,https://www.amazon.com/dp/B07SYBSZF9,B07SYBSZF9,Core Electronics,1.2 Power Supply
+buck-3v3,Buck Converter 3.3V/2A,LM2596,1,5.99,amazon,Amazon,https://www.amazon.com/dp/B07YPVLXBF,B07YPVLXBF,Core Electronics,1.2 Power Supply
+cap-470uf,470uF 25V Electrolytic,UVR1E471MED,2,0.36,digikey,Digikey,https://www.digikey.com/en/products/detail/nichicon/UVR1E471MED/2800408,,Core Electronics,1.2 Power Supply
+cap-100uf,100uF 16V Electrolytic,UVR1C101MED,4,0.25,digikey,Digikey,https://www.digikey.com/en/products/detail/nichicon/UVR1C101MED/2800169,,Core Electronics,1.2 Power Supply
+cap-100nf,100nF Ceramic (105),C320C104K5R5CA,8,0.14,digikey,Digikey,https://www.digikey.com/en/products/detail/kemet/C320C104K5R5CA/2795700,,Core Electronics,1.2 Power Supply
+cap-10uf,10uF 16V Electrolytic,UVR1C100MDD,2,0.22,digikey,Digikey,https://www.digikey.com/en/products/detail/nichicon/UVR1C100MDD/2800114,,Core Electronics,1.2 Power Supply
+opa2134,OPA2134PA Dual Op-Amp (DIP-8),OPA2134PA,3,4.49,digikey,Digikey,https://www.digikey.com/en/products/detail/texas-instruments/OPA2134PA/251996,,Core Electronics,1.3 Audio Components
+res-4k7,4.7k Resistor 1%,CF1/4C472J,12,0.1,digikey,Digikey,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF1/4C472J/587855,,Core Electronics,1.3 Audio Components
+res-100,100 Resistor 1%,CF1/4C101J,12,0.1,digikey,Digikey,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF1/4C101J/587850,,Core Electronics,1.3 Audio Components
+jack-35-pcb,3.5mm Stereo Jack PCB Mount,SJ1-3555AST,6,0.81,digikey,Digikey,https://www.digikey.com/en/products/detail/cui-devices/SJ1-3555AST/491798,,Core Electronics,1.3 Audio Components
+jack-35-panel,3.5mm Stereo Jack Panel Mount,SJ-3555,6,0.99,amazon,Amazon,https://www.amazon.com/dp/B07H2XRS1L,B07H2XRS1L,Core Electronics,1.3 Audio Components
+heatshrink-audio,Heatshrink Tubing Assortment,ASST-6MM,6,7.99,amazon,Amazon,https://www.amazon.com/dp/B00OMPEMGY,B00OMPEMGY,Core Electronics,1.3 Audio Components
+protoboard-audio,Protoboard for Audio Buffers,PRT-12070,1,8.95,sparkfun,Sparkfun,https://www.sparkfun.com/products/12070,,Core Electronics,1.3 Audio Components
+header-pins,Header Pins Male,PRT-00116,1,1.5,sparkfun,Sparkfun,https://www.sparkfun.com/products/116,,Core Electronics,1.3 Audio Components
+6n138,6N138 Optocoupler (DIP-8),6N138,1,0.62,digikey,Digikey,https://www.digikey.com/en/products/detail/onsemi/6N138/659298,,Core Electronics,1.4 MIDI Components
+mc3403,MC3403P Quad Op-Amp (DIP-14),MC3403AP,1,0.47,digikey,Digikey,https://www.digikey.com/en/products/detail/texas-instruments/MC3403AP/2771742,,Core Electronics,1.4 MIDI Components
+din5-pcb,5-Pin DIN Connector PCB Mount,MDJ-5P-AB,3,1.28,digikey,Digikey,https://www.digikey.com/en/products/detail/cui-devices/MDJ-5P-AB/491810,,Core Electronics,1.4 MIDI Components
+din5-panel,5-Pin DIN Jack Panel Mount,DIN-5-PCB,3,2.49,amazon,Amazon,https://www.amazon.com/dp/B07K7GBX3V,B07K7GBX3V,Core Electronics,1.4 MIDI Components
+res-220,220 Resistor (1/4W),CF1/4W221J,1,0.1,digikey,Digikey,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF1/4W221J/588027,,Core Electronics,1.4 MIDI Components
+res-470,470 Resistor (1/4W),CF1/4W471J,1,0.1,digikey,Digikey,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF1/4W471J/588034,,Core Electronics,1.4 MIDI Components
+res-1k,1k Resistor (1/4W),CF1/4W102J,1,0.1,digikey,Digikey,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF1/4W102J/587855,,Core Electronics,1.4 MIDI Components
+cap-10uf-50v,10uF 50V Electrolytic,UVR1H100MDD,2,0.22,digikey,Digikey,https://www.digikey.com/en/products/detail/nichicon/UVR1H100MDD/2800042,,Core Electronics,1.4 MIDI Components
+cap-100nf-midi,100nF Ceramic,C315C104K5R5CA,4,0.14,digikey,Digikey,https://www.digikey.com/en/products/detail/kemet/C315C104K5R5CA/2795700,,Core Electronics,1.4 MIDI Components
+protoboard-midi,Protoboard for MIDI,PRT-12070,1,8.95,sparkfun,Sparkfun,https://www.sparkfun.com/products/12070,,Core Electronics,1.4 MIDI Components
+jack-sync-panel,3.5mm Jack Panel Mount (Sync),SJ-0353,2,1.49,amazon,Amazon,https://www.amazon.com/dp/B07H2XPQ3W,B07H2XPQ3W,Core Electronics,1.5 Sync & Display
+jack-sync-pcb,3.5mm Jack PCB Mount (Sync),SJ1-3523N,2,0.79,digikey,Digikey,https://www.digikey.com/en/products/detail/cui-devices/SJ1-3523N/491803,,Core Electronics,1.5 Sync & Display
+res-1k-sync,1k Resistor (Sync),CF1/4W102J,2,0.1,digikey,Digikey,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF1/4W102J/588037,,Core Electronics,1.5 Sync & Display
+oled,"128x64 OLED I2C 0.96"" (SSD1306)",OLED-12864,1,6.99,amazon,Amazon,https://www.amazon.com/dp/B06XW9D3CM,B06XW9D3CM,Core Electronics,1.5 Sync & Display
+jst-cable,JST SH 4-Pin Cable 20cm,PRT-17259,1,1.95,sparkfun,Sparkfun,https://www.sparkfun.com/products/17259,,Core Electronics,1.5 Sync & Display
+jst-header,JST SH 4-Pin Header,PRT-17257,1,0.95,sparkfun,Sparkfun,https://www.sparkfun.com/products/17257,,Core Electronics,1.5 Sync & Display
+led-green,Green LED 3mm,C503B-GCS-CW0X0AA1,1,0.21,digikey,Digikey,https://www.digikey.com/en/products/detail/creeled/C503B-GCS-CW0X0AA1/2078721,,Core Electronics,1.6 Indicators & Controls
+led-yellow,Yellow LED 3mm,C503B-YCS-CW0X0AA1,1,0.21,digikey,Digikey,https://www.digikey.com/en/products/detail/creeled/C503B-YCS-CW0X0AA1/2078723,,Core Electronics,1.6 Indicators & Controls
+led-red,Red LED 3mm,C503B-RCS-CW0C0AA1,1,0.21,digikey,Digikey,https://www.digikey.com/en/products/detail/creeled/C503B-RCS-CW0C0AA1/2078725,,Core Electronics,1.6 Indicators & Controls
+res-330,330 Resistor (1/4W),CF1/4W331J,1,0.1,digikey,Digikey,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF1/4W331J/588027,,Core Electronics,1.6 Indicators & Controls
+tactile-btn,Tactile Button (Panel Mount),B3F-1000,1,0.32,digikey,Digikey,https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/B3F-1000/36875,,Core Electronics,1.6 Indicators & Controls
+res-10k,10k Resistor (1/4W),CF1/4W103J,1,0.1,digikey,Digikey,https://www.digikey.com/en/products/detail/stackpole-electronics-inc/CF1/4W103J/588038,,Core Electronics,1.6 Indicators & Controls
+led-holders,LED Holder 3mm Panel Mount,TL-3300,3,5.99,amazon,Amazon,https://www.amazon.com/dp/B07YYXFGYG,B07YYXFGYG,Core Electronics,1.6 Indicators & Controls
+hookup-wire,Hookup Wire Kit (Various Colors),WH23-01,1,9.99,amazon,Amazon,https://www.amazon.com/dp/B07ZPCKQ3Q,B07ZPCKQ3Q,Core Electronics,1.7 Wiring & Connectors
+dupont-kit,Dupont Connector Kit,CWO-KIT-2540,1,8.99,amazon,Amazon,https://www.amazon.com/dp/B07KFYYT3P,B07KFYYT3P,Core Electronics,1.7 Wiring & Connectors
+ribbon-cable,"34-Pin Ribbon Cable 12""",151R-3436,1,2.12,digikey,Digikey,https://www.digikey.com/en/products/detail/assmann-wsw-components/AE34G-4-D-1-12INCH/1896672,,Core Electronics,1.7 Wiring & Connectors
+barrel-plug,2.1mm DC Barrel Plug (10 pack),P/N: 2.1X5.5X10,1,6.99,amazon,Amazon,https://www.amazon.com/dp/B079KFJ7V4,B079KFJ7V4,Core Electronics,1.7 Wiring & Connectors
+heatshrink-kit,Heat Shrink Kit,330661,1,8.99,amazon,Amazon,https://www.amazon.com/dp/B08DKYK5VY,B08DKYK5VY,Core Electronics,1.7 Wiring & Connectors
+cable-ties,Cable Ties (500 pack),CT100,1,5.99,amazon,Amazon,https://www.amazon.com/dp/B07XWXYW4V,B07XWXYW4V,Core Electronics,1.7 Wiring & Connectors
+braided-sleeve,Braided Sleeving 10ft,BS-10FT,1,6.99,amazon,Amazon,https://www.amazon.com/dp/B07Q7LG5G3,B07Q7LG5G3,Core Electronics,1.7 Wiring & Connectors
+walnut-blank,"Walnut Blank 12x8x0.75""",WB-1275,1,24.99,amazon,Amazon,https://www.amazon.com/dp/B07Z8F3H9D,B07Z8F3H9D,Core Electronics,1.8 Hardware & Enclosure
+acrylic-sheet,"Acrylic Sheet Clear 12x12x0.125""",AS-1212,1,12.99,amazon,Amazon,https://www.amazon.com/dp/B07W5YXY6V,B07W5YXY6V,Core Electronics,1.8 Hardware & Enclosure
+m3-standoff,M3x15mm Standoffs (F/F),2174-12-AG,4,0.84,digikey,Digikey,https://www.digikey.com/en/products/detail/bud-industries/2174-12-AG/12200,,Core Electronics,1.8 Hardware & Enclosure
+m3-screws,M3x6mm Screws,NY NYW-M3-6N,8,0.08,digikey,Digikey,https://www.digikey.com/en/products/detail/keeney-mfg/NY-NYW-M3-6N/2658649,,Core Electronics,1.8 Hardware & Enclosure
+m2-standoff,M2x8mm Standoffs,2102-12-AG,4,0.49,digikey,Digikey,https://www.digikey.com/en/products/detail/bud-industries/2102-12-AG/12197,,Core Electronics,1.8 Hardware & Enclosure
+m2-screws,M2 Screws,NY NYW-M2-4N,8,0.06,digikey,Digikey,https://www.digikey.com/en/products/detail/keeney-mfg/NY-NYW-M2-4N/2658634,,Core Electronics,1.8 Hardware & Enclosure
+rubber-feet,Rubber Feet (4 pack),RF4,1,4.99,amazon,Amazon,https://www.amazon.com/dp/B00E6PT4G4,B00E6PT4G4,Core Electronics,1.8 Hardware & Enclosure
+usb-panel,USB-C Panel Mount,UCP-001,1,4.99,amazon,Amazon,https://www.amazon.com/dp/B07W8HMPQ4,B07W8HMPQ4,Core Electronics,1.8 Hardware & Enclosure
+wood-oil,Wood Oil Finish,WOF-001,1,12.99,amazon,Amazon,https://www.amazon.com/dp/B00J5XT5F4,B00J5XT5F4,Core Electronics,1.8 Hardware & Enclosure
+cherry-mx,Cherry MX Brown Switches (61x),MX1A-1NNN,61,0.55,other,CherryAmericas,https://www.cherryamericas.com/mx1a-1nnn-brown,,Mechanical Keyboard,2.1 Switches & Keycaps
+keycaps,Cherry MX Keycaps Blank DSA (61x),G80-3000HAD,1,39.99,amazon,Amazon,https://www.amazon.com/dp/B06VWKW6P3,B06VWKW6P3,Mechanical Keyboard,2.1 Switches & Keycaps
+keycap-puller,Keycap Puller,KCP-001,1,5.99,amazon,Amazon,https://www.amazon.com/dp/B07Y8R9Y4Z,B07Y8R9Y4Z,Mechanical Keyboard,2.1 Switches & Keycaps
+switch-puller,Switch Puller,MSP-001,1,7.99,amazon,Amazon,https://www.amazon.com/dp/B07XLWXJ8Q,B07XLWXJ8Q,Mechanical Keyboard,2.1 Switches & Keycaps
+diode-1n4148,"Diode 1N4148 (for NKRO, 61x)",1N4148,61,0.02,digikey,Digikey,https://www.digikey.com/en/products/detail/onsemi/1N4148/659221,,Mechanical Keyboard,2.1 Switches & Keycaps
+promicro,Pro Micro 5V (USB Controller),DEV-12640,1,20.95,sparkfun,Sparkfun,https://www.sparkfun.com/products/12640,,Mechanical Keyboard,2.2 Keyboard Electronics
+74hc595,74HC595 Shift Register (8-bit),74HC595,1,0.37,digikey,Digikey,https://www.digikey.com/en/products/detail/nexperia/74HC595D-118/1578014,,Mechanical Keyboard,2.2 Keyboard Electronics
+74hc165,74HC165 Shift Register (8-bit),74HC165,1,0.4,digikey,Digikey,https://www.digikey.com/en/products/detail/nexperia/74HC165D-653/1578014,,Mechanical Keyboard,2.2 Keyboard Electronics
+res-array-10k,10k Resistor Array (8-pin),4609X-101-103LF,1,0.36,digikey,Digikey,https://www.digikey.com/en/products/detail/bourns/4609X-101-103LF/2480078,,Mechanical Keyboard,2.2 Keyboard Electronics
+cap-100nf-kb,0.1uF Ceramic Capacitor,C315C104K5R5CA,2,0.14,digikey,Digikey,https://www.digikey.com/en/products/detail/kemet/C315C104K5R5CA/2795700,,Mechanical Keyboard,2.2 Keyboard Electronics
+protoboard-kb,Protoboard for Controller,PRT-12070,1,8.95,sparkfun,Sparkfun,https://www.sparkfun.com/products/12070,,Mechanical Keyboard,2.2 Keyboard Electronics
+prebuilt-kb,"60% Mechanical Keyboard (USB, QMK)",Anne Pro 2,1,69.99,amazon,Amazon,https://www.amazon.com/dp/B077XHSKVC,B077XHSKVC,Alt: Pre-built Keyboard,2.3 Alternative: Pre-built USB Keyboard
+usb-cable,"USB-A to USB-C Cable (6"")",CAB-USB31,1,5.99,amazon,Amazon,https://www.amazon.com/dp/B07W5XK9JH,B07W5XK9JH,Alt: Pre-built Keyboard,2.3 Alternative: Pre-built USB Keyboard
+solder-iron,Soldering Iron (60W Adjustable),SI-1310,1,26.99,amazon,Amazon,https://www.amazon.com/dp/B07R5XK6MY,B07R5XK6MY,Tools & Consumables,3. Tools & Consumables
+solder-wire,Solder Wire 63/37 (100g),SN63PB37,1,12.99,amazon,Amazon,https://www.amazon.com/dp/B07BCNMTMD,B07BCNMTMD,Tools & Consumables,3. Tools & Consumables
+solder-wick,Solder Wick,SW-4PK,1,4.99,amazon,Amazon,https://www.amazon.com/dp/B00FZP7EU8,B00FZP7EU8,Tools & Consumables,3. Tools & Consumables
+flux-pen,Flux Pen,FP-01,1,7.99,amazon,Amazon,https://www.amazon.com/dp/B01N1HLF6S,B01N1HLF6S,Tools & Consumables,3. Tools & Consumables
+helping-hands,Helping Hands,HH-01,1,12.99,amazon,Amazon,https://www.amazon.com/dp/B00ZJ4OVK6,B00ZJ4OVK6,Tools & Consumables,3. Tools & Consumables
+wire-strippers,Wire Strippers,WS-01,1,9.99,amazon,Amazon,https://www.amazon.com/dp/B07RN1VVYY,B07RN1VVYY,Tools & Consumables,3. Tools & Consumables
+multimeter,Multimeter,DM-01,1,24.99,amazon,Amazon,https://www.amazon.com/dp/B07H2RXR2W,B07H2RXR2W,Tools & Consumables,3. Tools & Consumables
+ipa,IPA Cleaning Solution,IPA-500,1,8.99,amazon,Amazon,https://www.amazon.com/dp/B07DVS2XLC,B07DVS2XLC,Tools & Consumables,3. Tools & Consumables
+microfiber,Microfiber Cloths (5 pack),MC-5PK,1,6.99,amazon,Amazon,https://www.amazon.com/dp/B07XQVGXR3,B07XQVGXR3,Tools & Consumables,3. Tools & Consumables
+allen-keys,Allen Key Set,AK-9PC,1,7.99,amazon,Amazon,https://www.amazon.com/dp/B07Q38YJJF,B07Q38YJJF,Tools & Consumables,3. Tools & Consumables
+precision-screwdriver,Precision Screwdriver Set,PSD-32,1,12.99,amazon,Amazon,https://www.amazon.com/dp/B07XNL9VP5,B07XNL9VP5,Tools & Consumables,3. Tools & Consumables
+drill-bits,Drill Bit Set,DBS-20,1,16.99,amazon,Amazon,https://www.amazon.com/dp/B07S7JYZ7D,B07S7JYZ7D,Tools & Consumables,3. Tools & Consumables
+dremel,Dremel or Rotary Tool,DRT-3000,1,34.99,amazon,Amazon,https://www.amazon.com/dp/B00N45RP02,B00N45RP02,Tools & Consumables,3. Tools & Consumables
+encoder,Bourns PEC11R Encoder,PEC11R-4215K-N0015,4,2.21,digikey,Digikey,https://www.digikey.com/en/products/detail/bourns/PEC11R-4215K-N0015/1088681,,Optional Enhancements,4.1 Rotary Encoders
+encoder-knob,Knob for Encoder,SA-40B,4,1.17,digikey,Digikey,https://www.digikey.com/en/products/detail/e-switch/SA-40B/2717032,,Optional Enhancements,4.1 Rotary Encoders
+gpio-expander,I2C GPIO Expander,MCP23017,1,1.49,digikey,Digikey,https://www.digikey.com/en/products/detail/microchip-technology/MCP23017-E-SP/745849,,Optional Enhancements,4.2 Expansion
+sd-module,SD Card Module,DFR0059,1,4.99,amazon,Amazon,https://www.amazon.com/dp/B00LSW4PR2,B00LSW4PR2,Optional Enhancements,4.2 Expansion
+ir-remote,IR Remote Kit,IR-01,1,5.99,amazon,Amazon,https://www.amazon.com/dp/B07QFJ3C5Y,B07QFJ3C5Y,Optional Enhancements,4.2 Expansion
